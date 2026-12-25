@@ -696,8 +696,9 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
     hourly = stats["hourly_ist"]
     max_h = max(hourly) if max(hourly) > 0 else 1
     bar_els = []
-    chart_x0, chart_y_bot, chart_h = 24, 240, 102
+    chart_x0, chart_y_bot, chart_h = 24, 260, 82
     bar_w, gap = 14, 5.2
+    peak_indices = {h for h in range(24) if hourly[h] >= 12}
     for h in range(24):
         cnt = hourly[h]
         bh = max(2, int((cnt / max_h) * chart_h)) if cnt > 0 else 2
@@ -705,19 +706,22 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
         is_night = (h >= 22 or h < 5)
         fill = t["bar_night"] if (is_night and cnt > 0) else (t["bar_day"] if cnt > 0 else t["bg3"])
         bar_els.append(f'<rect x="{bx:.1f}" y="{chart_y_bot - bh}" width="{bar_w}" height="{bh}" rx="2" fill="{fill}" fill-opacity="0.95"/>')
+        if h in peak_indices:
+            lbl_col = t["accent_hi"] if is_night else t["secondary"]
+            bar_els.append(f'<text x="{bx + bar_w/2:.1f}" y="{chart_y_bot - bh - 5}" text-anchor="middle" font-family="{MONO}" font-size="7.4" fill="{lbl_col}">{cnt}</text>')
         if h % 3 == 0 or h == 23:
-            bar_els.append(f'<text x="{bx + bar_w/2:.1f}" y="256" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t["ink3"]}">{h:02d}</text>')
+            bar_els.append(f'<text x="{bx + bar_w/2:.1f}" y="275" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t["ink3"]}">{h:02d}</text>')
 
     night_bands = (
-        f'<rect x="{chart_x0 - 2}" y="{chart_y_bot - chart_h - 6}" width="{5 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
+        f'<rect x="{chart_x0 - 2}" y="{chart_y_bot - chart_h - 14}" width="{5 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 18}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
         f'<animate attributeName="fill-opacity" values="0.04;0.12;0.04" dur="3.8s" repeatCount="indefinite"/></rect>'
-        f'<rect x="{chart_x0 + 22 * (bar_w + gap) - 2:.1f}" y="{chart_y_bot - chart_h - 6}" width="{2 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
+        f'<rect x="{chart_x0 + 22 * (bar_w + gap) - 2:.1f}" y="{chart_y_bot - chart_h - 14}" width="{2 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 18}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
         f'<animate attributeName="fill-opacity" values="0.04;0.12;0.04" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>'
     )
 
     lcols = t["lang_colors"].split(",")
     lang_els = []
-    ly = 148
+    ly = 166
     for idx, lang in enumerate(stats["languages"][:6]):
         lw = max(3, int((lang["pct"] / 100.0) * 308))
         lcol = lcols[idx % len(lcols)]
@@ -729,35 +733,41 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
         )
         ly += 21.8
 
+    lines_added = stats.get("lines_added", 0)
+    lines_deleted = stats.get("lines_deleted", 0)
+    source_kb = round(stats.get("source_bytes", 0) / 1000)
+    total_files = stats.get("total_files", 0)
+
     kpis = [
-        (f"{stats['total_contributions']:,}", "contributions", "past 12 months", t["ink"]),
-        (f"{stats['active_days']}", "active days", "public calendar", t["ink"]),
-        (f"{stats['night_owl_pct']}%", "night-owl commits", "22:00 – 04:59 IST", t["accent_hi"]),
-        (f"{stats['original_repos']}", "original repos", f"{stats['public_repos']} public · {stats['total_stars']}★", t["secondary"]),
+        (f"{lines_added:,}", "lines written", f"{lines_deleted:,} deleted · {total_files} files", t["ink"], t["accent_hi"]),
+        (f"{source_kb:,} KB", "source code", f"{stats['original_repos']} original · {stats['public_repos']} public", t["ink"], t["secondary"]),
+        (f"{stats['night_owl_pct']}%", "night-owl commits", f"22–04 IST · {stats['night_owl_commits']}/{stats['total_commits']}", t["accent_hi"], t["accent_hi"]),
+        (f"{stats['total_contributions']:,}", "contributions", f"{stats['active_days']} active days · {stats['total_stars']}★", t["secondary"], t["warn"]),
     ]
     kpi_els = []
     kx = 0
-    for val, lbl, sub, col in kpis:
+    for val, lbl, sub, col, bar_col in kpis:
         kpi_els.append(
-            f'<rect x="{kx + 0.5}" y="0.5" width="210" height="90" rx="{r}" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1"/>'
-            f'<text x="{kx + 20}" y="44" font-family="{MONO}" font-size="28" font-weight="500" letter-spacing="-0.8" fill="{col}">{esc(val)}</text>'
-            f'<text x="{kx + 20}" y="64" font-family="{MONO}" font-size="10" fill="{t["ink2"]}">{esc(lbl)}</text>'
-            f'<text x="{kx + 20}" y="79" font-family="{MONO}" font-size="8.8" fill="{t["ink3"]}">{esc(sub)}</text>'
+            f'<rect x="{kx + 0.5}" y="0.5" width="210" height="106" rx="{r}" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1"/>'
+            f'<line x1="{kx + 18}" y1="1.2" x2="{kx + 72}" y2="1.2" stroke="{bar_col}" stroke-width="1.8" stroke-linecap="round"/>'
+            f'<text x="{kx + 20}" y="52" font-family="{MONO}" font-size="33" font-weight="500" letter-spacing="-1.2" fill="{col}">{esc(val)}</text>'
+            f'<text x="{kx + 20}" y="75" font-family="{MONO}" font-size="10.2" fill="{t["ink2"]}">{esc(lbl)}</text>'
+            f'<text x="{kx + 20}" y="92" font-family="{MONO}" font-size="8.6" fill="{t["ink3"]}">{esc(sub)}</text>'
         )
         kx += 223
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="282" viewBox="0 0 880 282" role="img" aria-label="GitHub Telemetry and Night-Owl Rhythm">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="GitHub Telemetry and Night-Owl Rhythm">
   {''.join(kpi_els)}
-  <rect x="0.5" y="104.5" width="512" height="177" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="24" y="128" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">commit rhythm by hour (ist)</text>
-  <text x="488" y="128" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['night_label']}">■ 22:00 – 04:59 ({stats['night_owl_commits']}/{stats['total_commits']})</text>
+  <rect x="0.5" y="121.5" width="512" height="178" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
+  <text x="24" y="145" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">commit rhythm by hour (ist)</text>
+  <text x="488" y="145" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['night_label']}">■ 22:00 – 04:59 ({stats['night_owl_commits']}/{stats['total_commits']})</text>
   {night_bands}
   {''.join(bar_els)}
-  <text x="24" y="272" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">auto-updated via github actions · {esc(stats['updated_at'])}</text>
+  <text x="24" y="290" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">auto-updated via github actions · {esc(stats['updated_at'])}</text>
 
-  <rect x="524.5" y="104.5" width="355" height="177" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="546" y="128" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">languages</text>
-  <text x="854" y="128" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['ink3']}">original repos</text>
+  <rect x="524.5" y="121.5" width="355" height="178" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
+  <text x="546" y="145" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">languages</text>
+  <text x="854" y="145" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['ink3']}">original repos</text>
   {''.join(lang_els)}
 </svg>"""
 

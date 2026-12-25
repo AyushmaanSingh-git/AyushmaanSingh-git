@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 import subprocess
+import time
 import urllib.request
 from pathlib import Path
 
@@ -77,7 +78,10 @@ def api_request(url: str, token: str, payload: dict | None = None) -> dict | lis
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        raw = resp.read()
+        if not raw or resp.status == 202:
+            return []
+        return json.loads(raw.decode("utf-8"))
 
 
 def main() -> None:
@@ -136,8 +140,14 @@ def main() -> None:
         if size / total_b * 100.0 >= 0.5
     ]
 
+    prev = json.loads(STATS_PATH.read_text(encoding="utf-8")) if STATS_PATH.exists() else {}
+
     hourly = [0] * 24
     total_commits = 0
+    lines_added = 0
+    lines_deleted = 0
+    total_files = 0
+    stats_complete = True
     for r in orig_repos:
         page = 1
         while page <= 5:
@@ -156,6 +166,34 @@ def main() -> None:
                 break
             page += 1
 
+        # Count files in default branch tree
+        try:
+            tree = api_request(f"https://api.github.com/repos/{USERNAME}/{r['name']}/git/trees/HEAD?recursive=1", token)
+            total_files += sum(1 for item in tree.get("tree", []) if item.get("type") == "blob")
+        except Exception:
+            stats_complete = False
+
+        # Fetch real lines added/deleted (retry briefly if GitHub returns empty/202 cache miss)
+        contrib = None
+        for _ in range(4):
+            resp = api_request(f"https://api.github.com/repos/{USERNAME}/{r['name']}/stats/contributors", token)
+            if isinstance(resp, list) and resp:
+                contrib = resp
+                break
+            time.sleep(2)
+        if contrib:
+            for entry in contrib:
+                if (entry.get("author") or {}).get("login") == USERNAME:
+                    lines_added += sum(w["a"] for w in entry.get("weeks", []))
+                    lines_deleted += sum(w["d"] for w in entry.get("weeks", []))
+        else:
+            stats_complete = False
+
+    if not stats_complete or lines_added == 0:
+        lines_added = max(lines_added, prev.get("lines_added", 0))
+        lines_deleted = max(lines_deleted, prev.get("lines_deleted", 0))
+        total_files = max(total_files, prev.get("total_files", 0))
+
     night_owl = sum(hourly[h] for h in list(range(22, 24)) + list(range(0, 5)))
     night_pct = round(night_owl / total_commits * 100) if total_commits else 0
 
@@ -171,6 +209,10 @@ def main() -> None:
         "public_repos": len(repos),
         "original_repos": len(orig_repos),
         "total_stars": total_stars,
+        "lines_added": lines_added,
+        "lines_deleted": lines_deleted,
+        "source_bytes": total_b,
+        "total_files": total_files,
         "night_owl_commits": night_owl,
         "night_owl_pct": night_pct,
         "hourly_ist": hourly,
