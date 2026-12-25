@@ -1,32 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="SussyBaka">
-  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1" fill="#5ec492">DOSSIER 03</text>
-  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="#6c7b72">NODE · WEBSOCKET</text>
+  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.2" letter-spacing="0.9" fill="#5ec492">dossier 03</text>
+  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="0.7" fill="#67766d">node · websocket</text>
   <g transform="translate(16, 34)">
-    <rect x="0" y="0" width="400" height="114" rx="8" fill="#131815" stroke="#252e29" stroke-width="1"/>
+    <rect x="0" y="0" width="400" height="114" rx="8" fill="#111613" stroke="#222b26" stroke-width="1"/>
     
-      <circle cx="14" cy="14" r="3" fill="#5ec492"/><circle cx="25" cy="14" r="3" fill="#a9b8ad"/><circle cx="36" cy="14" r="3" fill="#424f47"/>
-      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#6c7b72">ROOM: X7K2 · ZERO-INSTALL LAN / WS</text>
-      <line x1="0" y1="26" x2="400" y2="26" stroke="#252e29" stroke-width="0.8"/>
-      <rect x="22" y="38" width="108" height="64" rx="5" fill="#1a211d" stroke="#394a40" stroke-width="0.9"/>
-      <text x="76" y="57" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#6c7b72">PLAYER 01</text>
-      <text x="76" y="75" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e4ebe6">REAL PROMPT</text>
-      <text x="76" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#a9b8ad">projection ok</text>
-      <rect x="146" y="34" width="108" height="70" rx="5" fill="#0c0f0d" stroke="#3d9970" stroke-width="1.3"/>
-      <text x="200" y="54" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#5ec492">● IMPOSTER</text>
-      <text x="200" y="74" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e4ebe6">FAKE PROMPT</text>
-      <text x="200" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6c7b72">withheld on wire</text>
-      <rect x="270" y="38" width="108" height="64" rx="5" fill="#1a211d" stroke="#394a40" stroke-width="0.9"/>
-      <text x="324" y="57" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#6c7b72">PLAYER 03</text>
-      <text x="324" y="75" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e4ebe6">REAL PROMPT</text>
-      <text x="324" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#a9b8ad">vote · 00:24</text>
+      <circle cx="14" cy="14" r="2.8" fill="#5ec492"/><circle cx="24" cy="14" r="2.8" fill="#a6b5aa"/><circle cx="34" cy="14" r="2.8" fill="#3d4942"/>
+      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#67766d">room: x7k2 · zero-install lan / ws</text>
+      <line x1="0" y1="26" x2="400" y2="26" stroke="#222b26" stroke-width="0.8"/>
+      <rect x="22" y="38" width="108" height="64" rx="5" fill="#171d19" stroke="#35443c" stroke-width="0.9"/>
+      <text x="76" y="57" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.8" fill="#67766d">player 01</text>
+      <text x="76" y="75" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" fill="#e3eae5">REAL PROMPT</text>
+      <text x="76" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.3" fill="#a6b5aa">projection ok</text>
+      <rect x="146" y="34" width="108" height="70" rx="5" fill="#0b0e0c" stroke="#5ec492" stroke-width="1.2">
+        <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="200" y="54" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.8" fill="#5ec492">● imposter</text>
+      <text x="200" y="74" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" fill="#e3eae5">FAKE PROMPT</text>
+      <text x="200" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.3" fill="#67766d">withheld on wire</text>
+      <rect x="270" y="38" width="108" height="64" rx="5" fill="#171d19" stroke="#35443c" stroke-width="0.9"/>
+      <text x="324" y="57" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.8" fill="#67766d">player 03</text>
+      <text x="324" y="75" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" fill="#e3eae5">REAL PROMPT</text>
+      <text x="324" y="91" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.3" fill="#a6b5aa">vote · 00:24</text>
     
   </g>
-  <text x="18" y="176" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebe6">SussyBaka</text>
-  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#a9b8ad">Dec 2026</text>
-  <text x="18" y="198" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Phone bluff &amp; imposter party game — tap a link and play.</text>
-  <text x="18" y="214" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Pure RFC 6455 WebSockets, server timers &amp; custom JSON packs.</text>
-  <line x1="18" y1="226" x2="414" y2="226" stroke="#252e29" stroke-width="0.8"/>
-  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#6c7b72">JavaScript · Raw WS · Docker</text>
-  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#5ec492">open repo ↗</text>
+  <text x="18" y="176" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="500" letter-spacing="0.1" fill="#e3eae5">SussyBaka</text>
+  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#a6b5aa">dec 2026</text>
+  <text x="18" y="198" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9aa89f">Zero-install phone bluff &amp; imposter party game.</text>
+  <text x="18" y="214" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9aa89f">Raw RFC 6455 WebSockets, timers &amp; custom packs.</text>
+  <line x1="18" y1="226" x2="414" y2="226" stroke="#222b26" stroke-width="0.8"/>
+  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#67766d">JavaScript · Raw WS · Docker</text>
+  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#5ec492">open repo ↗</text>
 </svg>

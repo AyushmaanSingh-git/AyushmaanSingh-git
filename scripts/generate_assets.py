@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Generate cohesive GitHub profile SVGs for AyushmaanSingh-git.
+"""Generate cohesive, classy Avengers: Doomsday SVGs for AyushmaanSingh-git.
 
-Supports three distinct Doomsday visual directions:
-  - avengers : Avengers: Doomsday (Latverian obsidian, gunmetal, Doom emerald, incursion red)
-  - bunker   : Apocalyptic / Doomsday Bunker (espresso, mocha, beige, deep oxblood last-broadcast terminal)
-  - mfdoom   : MF DOOM zine (pewter/iron mask, halftone comic grain, cream, olive gem, villain red)
+Features:
+  - Cross-platform baked Copperplate Light vector title with Doom forged-stroke,
+    sweeping metallic/emerald sheen, rotating incursion sigil, visor scanner,
+    rising energy embers, and subtle micro-slice incursion flicker.
+  - Crisp vertical mechanical scroll-reel tagline ticker (zero fade ghosting).
+  - Calm, editorial monospace typography system across every card.
+  - Pure SVG + CSS keyframes (zero JS — compatible with GitHub's camo proxy).
 """
 
 from __future__ import annotations
@@ -14,108 +17,45 @@ import html
 import json
 from pathlib import Path
 
+from hero_title_data import TITLE_PATH, TITLE_WIDTH
+
 ROOT = Path(__file__).resolve().parent.parent
 STATS_PATH = Path(__file__).resolve().parent / "stats_data.json"
 
 MONO = "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace"
-SANS = "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 THEMES: dict[str, dict[str, str]] = {
     "avengers": {
-        "bg": "#0c0f0d",
-        "bg2": "#131815",
-        "bg3": "#1a211d",
-        "line": "#252e29",
-        "line_hi": "#394a40",
-        "ink": "#e4ebe6",
-        "ink2": "#9faeA4",
-        "ink3": "#6c7b72",
-        "ink4": "#424f47",
-        "accent": "#3d9970",       # Latverian emerald
-        "accent_hi": "#5ec492",    # bright visor slit green
-        "accent_soft": "#24543e",
-        "secondary": "#a9b8ad",    # brushed titanium
-        "warn": "#a32e2e",         # incursion crimson
-        "warn_hi": "#cf4444",
+        "bg": "#0b0e0c",
+        "bg2": "#111613",
+        "bg3": "#171d19",
+        "line": "#222b26",
+        "line_hi": "#35443c",
+        "ink": "#e3eae5",
+        "ink2": "#9aa89f",
+        "ink3": "#67766d",
+        "ink4": "#3d4942",
+        "accent": "#348a63",       # Latverian deep emerald
+        "accent_hi": "#5ec492",    # visor slit emerald
+        "accent_soft": "#1f4734",
+        "secondary": "#a6b5aa",    # brushed titanium
+        "warn": "#9e2e2e",         # incursion oxblood
+        "warn_hi": "#cc4848",
         "ok": "#5ec492",
         "sec_prefix": "SECTOR",
-        "frame_prefix": "DOSSIER",
-        "lab_prefix": "ARCHIVE",
+        "frame_prefix": "dossier",
+        "lab_prefix": "archive",
         "footer_text": "end of transmission  ·  earth-616 / dehradun",
-        "hero_bg1": "#111714",
-        "hero_bg2": "#0a0d0b",
-        "hero_bg3": "#141c17",
-        "palette_label": "PALETTE · LATVERIAN OBSIDIAN / EMERALD / STEEL",
-        "swatches": "#e4ebe6,#5ec492,#2d6a4f,#a32e2e,#141815",
-        "lang_colors": "#5ec492,#a9b8ad,#e4ebe6,#3d9970,#6c7b72,#a32e2e",
+        "hero_bg1": "#101613",
+        "hero_bg2": "#090c0a",
+        "hero_bg3": "#131a16",
+        "palette_label": "palette · obsidian / emerald / titanium",
+        "swatches": "#e3eae5,#5ec492,#285e45,#9e2e2e,#141916",
+        "lang_colors": "#5ec492,#a6b5aa,#e3eae5,#348a63,#67766d,#9e2e2e",
         "bar_night": "#5ec492",
-        "bar_day": "#4c5c52",
+        "bar_day": "#47564d",
         "night_label": "#5ec492",
         "radius": "10",
-    },
-    "bunker": {
-        "bg": "#110e0c",
-        "bg2": "#181310",
-        "bg3": "#221b16",
-        "line": "#302720",
-        "line_hi": "#4a3b30",
-        "ink": "#ebe2d3",          # aged bone parchment
-        "ink2": "#b8a692",         # warm khaki beige
-        "ink3": "#807060",         # dust ash
-        "ink4": "#52453a",
-        "accent": "#a32e2e",       # oxblood alert red
-        "accent_hi": "#d44646",
-        "accent_soft": "#6e2222",
-        "secondary": "#c4a482",    # brass mocha
-        "warn": "#785a44",         # rust walnut
-        "warn_hi": "#c4a482",
-        "ok": "#7c9470",
-        "sec_prefix": "LOG",
-        "frame_prefix": "SIGNAL",
-        "lab_prefix": "VAULT",
-        "footer_text": "end of broadcast  ·  sector dehradun  ·  no carrier",
-        "hero_bg1": "#18120f",
-        "hero_bg2": "#0f0c0a",
-        "hero_bg3": "#1e1211",
-        "palette_label": "PALETTE · CHARRED MOCHA / BONE / OXBLOOD",
-        "swatches": "#ebe2d3,#c4a482,#785a44,#a32e2e,#181310",
-        "lang_colors": "#c4a482,#d44646,#ebe2d3,#8f7a68,#6e5c4e,#a89888",
-        "bar_night": "#d44646",
-        "bar_day": "#c4a482",
-        "night_label": "#d44646",
-        "radius": "8",
-    },
-    "mfdoom": {
-        "bg": "#12110f",
-        "bg2": "#1a1714",
-        "bg3": "#24201c",
-        "line": "#36302a",
-        "line_hi": "#52483e",
-        "ink": "#f1e6d0",          # vintage comic cream
-        "ink2": "#c0b29b",         # aged newsprint
-        "ink3": "#847767",
-        "ink4": "#52493f",
-        "accent": "#6d8f62",       # Doom mask olive-emerald gem
-        "accent_hi": "#8db87f",
-        "accent_soft": "#405439",
-        "secondary": "#a86b42",    # warm rust-copper
-        "warn": "#a82c2c",         # villain crimson
-        "warn_hi": "#d44a4a",
-        "ok": "#8db87f",
-        "sec_prefix": "ISSUE",
-        "frame_prefix": "TRACK",
-        "lab_prefix": "B-SIDE",
-        "footer_text": "ALL CAPS  ·  DEHRADUN  ·  STAY TUNED",
-        "hero_bg1": "#1b1815",
-        "hero_bg2": "#11100e",
-        "hero_bg3": "#1a1412",
-        "palette_label": "PALETTE · IRON PEWTER / CREAM / OLIVE / RUST",
-        "swatches": "#f1e6d0,#8db87f,#a86b42,#a82c2c,#1a1714",
-        "lang_colors": "#8db87f,#a86b42,#f1e6d0,#d44a4a,#847767,#c0b29b",
-        "bar_night": "#8db87f",
-        "bar_day": "#a86b42",
-        "night_label": "#8db87f",
-        "radius": "6",
     },
 }
 
@@ -130,19 +70,18 @@ def write_svg(out_dir: Path, name: str, content: str) -> None:
 
 
 def section_header(t: dict[str, str], x: int, y: int, width: int, index: str, title: str, right_note: str) -> str:
-    disp_title = title.upper() if t["sec_prefix"] == "ISSUE" else title
     return f"""
   <g>
-    <text x="{x}" y="{y}" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="{t['accent_hi']}">{esc(index)}</text>
-    <text x="{x + 24}" y="{y}" font-family="{SANS}" font-size="14.5" font-weight="700" letter-spacing="{0.9 if t['sec_prefix'] == 'ISSUE' else 0.2}" fill="{t['ink']}">{esc(disp_title)}</text>
-    <text x="{x + width}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="9.5" letter-spacing="0.6" fill="{t['ink3']}">{esc(right_note)}</text>
-    <line x1="{x}" y1="{y + 10}" x2="{x + width}" y2="{y + 10}" stroke="{t['line']}" stroke-width="1"/>
-    <line x1="{x}" y1="{y + 10}" x2="{x + 76}" y2="{y + 10}" stroke="{t['accent'] if t['sec_prefix'] != 'LOG' else t['secondary']}" stroke-width="1.8"/>
+    <text x="{x}" y="{y}" font-family="{MONO}" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="{t['accent_hi']}">{esc(index)}</text>
+    <text x="{x + 24}" y="{y}" font-family="{MONO}" font-size="13.5" font-weight="500" letter-spacing="0.4" fill="{t['ink']}">{esc(title.lower())}</text>
+    <text x="{x + width}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="9.5" letter-spacing="0.5" fill="{t['ink3']}">{esc(right_note)}</text>
+    <line x1="{x}" y1="{y + 11}" x2="{x + width}" y2="{y + 11}" stroke="{t['line']}" stroke-width="1"/>
+    <line x1="{x}" y1="{y + 11}" x2="{x + 68}" y2="{y + 11}" stroke="{t['accent']}" stroke-width="1.5"/>
   </g>"""
 
 
 def build_hero_avengers(t: dict[str, str]) -> str:
-    # Subtle hexagonal incursion grid background + geometric Latverian armored visor silhouette
+    # Subtle hexagonal incursion background grid
     hex_lines = []
     for row in range(6):
         for col in range(13):
@@ -152,349 +91,333 @@ def build_hero_avengers(t: dict[str, str]) -> str:
                 f"{cx + 24 * dx:.1f},{cy + 24 * dy:.1f}"
                 for dx, dy in [(0, -1), (0.866, -0.5), (0.866, 0.5), (0, 1), (-0.866, 0.5), (-0.866, -0.5)]
             )
-            hex_lines.append(f'<polygon points="{pts}" fill="none" stroke="{t["accent"]}" stroke-width="0.6" stroke-opacity="0.075"/>')
+            hex_lines.append(f'<polygon points="{pts}" fill="none" stroke="{t["accent"]}" stroke-width="0.55" stroke-opacity="0.065"/>')
     hex_svg = "\n    ".join(hex_lines)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-label="Ayushmaan Singh — Avengers: Doomsday Hero Banner">
+    # Center coordinates for baked Copperplate Light vector title
+    title_x = (880.0 - TITLE_WIDTH) / 2.0
+    title_y = 132.0
+
+    # Rising emerald embers (cx, start_y, r, dur, delay)
+    embers = [
+        (164, 260, 1.3, 6.2, 0.0),
+        (258, 268, 1.0, 5.4, -1.8),
+        (338, 256, 1.5, 7.1, -3.1),
+        (410, 270, 1.0, 5.8, -0.7),
+        (492, 262, 1.4, 6.6, -2.4),
+        (566, 266, 1.1, 5.2, -4.0),
+        (652, 258, 1.3, 6.9, -1.2),
+        (728, 264, 1.0, 5.9, -2.9),
+    ]
+    ember_svg = "\n    ".join(
+        f'<circle cx="{ex}" cy="{ey}" r="{er}" fill="{t["accent_hi"]}" opacity="0">'
+        f'<animate attributeName="cy" values="{ey};{ey - 175}" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.55;0.25;0" keyTimes="0;0.25;0.7;1" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>'
+        f'</circle>'
+        for ex, ey, er, dur, delay in embers
+    )
+
+    # Tagline vertical scroll reel (4 distinct lines + clone of line 1 for seamless mechanical loop)
+    taglines = [
+        "builds native macOS tools in SwiftUI",
+        "shoots vintage CCD compact cameras",
+        "night-owl coding in C, Python & Swift",
+        "wrenches on bikes between commits",
+        "builds native macOS tools in SwiftUI",
+    ]
+    reel_items = "\n        ".join(
+        f'<text x="20" y="{19 + i * 30}" font-family="{MONO}" font-size="11.5" font-weight="400" letter-spacing="0.55" fill="{t["ink"]}">{esc(line)}</text>'
+        for i, line in enumerate(taglines)
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="284" viewBox="0 0 880 284" role="img" aria-label="Ayushmaan Singh — Avengers: Doomsday">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['hero_bg1']}"/>
       <stop offset="50%" stop-color="{t['hero_bg2']}"/>
       <stop offset="100%" stop-color="{t['hero_bg3']}"/>
     </linearGradient>
-    <radialGradient id="greenAura" cx="50%" cy="46%" r="48%">
+
+    <radialGradient id="greenAura" cx="50%" cy="46%" r="50%">
       <stop offset="0%" stop-color="{t['accent_hi']}" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="{t['accent']}" stop-opacity="0.07"/>
+      <stop offset="52%" stop-color="{t['accent']}" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="{t['hero_bg2']}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="incursionRed" cx="92%" cy="88%" r="42%">
+
+    <radialGradient id="incursionRed" cx="92%" cy="90%" r="42%">
       <stop offset="0%" stop-color="{t['warn']}" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="{t['hero_bg2']}" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="clip"><rect x="0.5" y="0.5" width="879" height="277" rx="10"/></clipPath>
+
+    <!-- Brushed titanium + sweeping Latverian emerald specular sheen -->
+    <linearGradient id="doomMetal" x1="-35%" y1="0%" x2="10%" y2="0%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#9aa89f"/>
+      <stop offset="32%" stop-color="#dbe4de"/>
+      <stop offset="48%" stop-color="#5ec492"/>
+      <stop offset="58%" stop-color="#f7fbf8"/>
+      <stop offset="72%" stop-color="#b4c2b8"/>
+      <stop offset="100%" stop-color="#8c9c92"/>
+      <animate attributeName="x1" values="-80%;130%;130%" keyTimes="0;0.55;1" dur="4.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-10%;200%;200%" keyTimes="0;0.55;1" dur="4.8s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t['accent_hi']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['accent_hi']}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="{t['accent_hi']}" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Vertical scroll-reel slot masks (soft physical roll-in / roll-out shadow) -->
+    <linearGradient id="reelFadeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f0d" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b0f0d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="reelFadeBot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f0d" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0f0d" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <filter id="doomGlow" x="-8%" y="-25%" width="116%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <path id="titleGlyphs" d="{TITLE_PATH}"/>
+
+    <clipPath id="clip"><rect x="0.5" y="0.5" width="879" height="283" rx="10"/></clipPath>
+    <clipPath id="reelClip"><rect x="0" y="0" width="388" height="30"/></clipPath>
+    <clipPath id="sliceA"><rect x="{title_x - 10:.1f}" y="{title_y - 36:.1f}" width="{TITLE_WIDTH + 20:.1f}" height="10"/></clipPath>
+    <clipPath id="sliceB"><rect x="{title_x - 10:.1f}" y="{title_y - 14:.1f}" width="{TITLE_WIDTH + 20:.1f}" height="9"/></clipPath>
+
     <style>
-      .pulse {{ animation: p 2.6s ease-in-out infinite; }}
-      .slit {{ animation: s 3.8s ease-in-out infinite; }}
-      .tag {{ opacity: 0; font-family: {MONO}; font-size: 12.5px; fill: {t['accent_hi']}; letter-spacing: 0.6px; }}
-      .t1 {{ opacity: 1; animation: c1 16s ease-in-out infinite; }}
-      .t2 {{ animation: c2 16s ease-in-out infinite; }}
-      .t3 {{ animation: c3 16s ease-in-out infinite; }}
-      .t4 {{ animation: c4 16s ease-in-out infinite; }}
-      @keyframes p {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
-      @keyframes s {{ 0%, 100% {{ opacity: 0.72; }} 50% {{ opacity: 1; }} }}
-      @keyframes c1 {{ 0%, 21% {{ opacity: 1; }} 25%, 96% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
-      @keyframes c2 {{ 0%, 24% {{ opacity: 0; }} 28%, 46% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-      @keyframes c3 {{ 0%, 49% {{ opacity: 0; }} 53%, 71% {{ opacity: 1; }} 75%, 100% {{ opacity: 0; }} }}
-      @keyframes c4 {{ 0%, 74% {{ opacity: 0; }} 78%, 96% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
+      .pulse {{ animation: p 2.4s ease-in-out infinite; }}
+      .auraPulse {{ animation: ap 4.4s ease-in-out infinite; }}
+      .slit {{ animation: sl 3.6s ease-in-out infinite; }}
+      .sigil {{ transform-origin: 440px 142px; animation: rot 36s linear infinite; }}
+      .sigilRev {{ transform-origin: 440px 142px; animation: rotRev 48s linear infinite; }}
+
+      /* Forged steel stroke trace on load + gentle rim glow */
+      .titleStroke {{
+        stroke-dasharray: 240;
+        stroke-dashoffset: 240;
+        animation: forge 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards, rimBreath 4.8s ease-in-out 2.1s infinite;
+      }}
+      .titleFill {{
+        opacity: 0;
+        animation: solidify 1.4s ease-out 0.65s forwards;
+      }}
+      .glitchA {{
+        opacity: 0;
+        animation: gA 5.8s steps(1) infinite;
+      }}
+      .glitchB {{
+        opacity: 0;
+        animation: gB 5.8s steps(1) infinite;
+      }}
+
+      /* Silky vertical scroll reel (zero fading!) */
+      .reel {{
+        animation: scrollReel 13s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+      }}
+
+      @keyframes p {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.28; }} }}
+      @keyframes ap {{ 0%, 100% {{ opacity: 0.68; }} 50% {{ opacity: 1; }} }}
+      @keyframes sl {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+      @keyframes rot {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+      @keyframes rotRev {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
+      @keyframes forge {{
+        from {{ stroke-dashoffset: 240; opacity: 1; }}
+        to {{ stroke-dashoffset: 0; opacity: 0.58; }}
+      }}
+      @keyframes rimBreath {{
+        0%, 100% {{ opacity: 0.38; }}
+        50% {{ opacity: 0.85; }}
+      }}
+      @keyframes solidify {{
+        from {{ opacity: 0; }}
+        to {{ opacity: 1; }}
+      }}
+      @keyframes gA {{
+        0%, 88%, 92%, 95%, 100% {{ opacity: 0; transform: translateX(0); }}
+        89% {{ opacity: 0.72; transform: translateX(-3px); }}
+        90% {{ opacity: 0.5; transform: translateX(2.5px); }}
+        93% {{ opacity: 0.62; transform: translateX(-1.5px); }}
+      }}
+      @keyframes gB {{
+        0%, 88%, 91%, 94%, 100% {{ opacity: 0; transform: translateX(0); }}
+        89.5% {{ opacity: 0.58; transform: translateX(3.5px); }}
+        92.5% {{ opacity: 0.45; transform: translateX(-2px); }}
+      }}
+      @keyframes scrollReel {{
+        0%, 19%   {{ transform: translateY(0px); }}
+        25%, 44%  {{ transform: translateY(-30px); }}
+        50%, 69%  {{ transform: translateY(-60px); }}
+        75%, 94%  {{ transform: translateY(-90px); }}
+        100%      {{ transform: translateY(-120px); }}
+      }}
     </style>
   </defs>
-  <g clip-path="url(#clip)">
-    <rect width="880" height="278" fill="url(#bg)"/>
-    {hex_svg}
-    <rect width="880" height="278" fill="url(#greenAura)"/>
-    <rect width="880" height="278" fill="url(#incursionRed)"/>
 
-    <!-- Abstract Latverian hood + armored faceplate geometry (centered watermark) -->
-    <g transform="translate(440, 140)" opacity="0.28">
-      <!-- Outer hood silhouette -->
-      <path d="M 0,-118 L 76,-78 L 106,36 L 68,118 L 0,132 L -68,118 L -106,36 L -76,-78 Z" fill="#0d1410" stroke="{t['accent']}" stroke-width="1.4"/>
-      <path d="M 0,-96 L 56,-62 L 64,28 L 42,92 L 0,104 L -42,92 L -64,28 L -56,-62 Z" fill="none" stroke="{t['secondary']}" stroke-width="1.1"/>
-      <!-- Angular brow & center ridge -->
-      <path d="M -52,-18 L -10,-6 L 0,-26 L 10,-6 L 52,-18" fill="none" stroke="{t['secondary']}" stroke-width="1.2"/>
-      <line x1="0" y1="-96" x2="0" y2="104" stroke="{t['accent']}" stroke-width="0.9" stroke-opacity="0.6"/>
+  <g clip-path="url(#clip)">
+    <rect width="880" height="284" fill="url(#bg)"/>
+    {hex_svg}
+    <rect width="880" height="284" fill="url(#greenAura)" class="auraPulse"/>
+    <rect width="880" height="284" fill="url(#incursionRed)"/>
+
+    <!-- Slowly rotating multiverse incursion sigil rings -->
+    <g class="sigil" opacity="0.22">
+      <circle cx="440" cy="142" r="126" fill="none" stroke="{t['accent_hi']}" stroke-width="0.8" stroke-dasharray="14 8 3 8"/>
+      <polygon points="440,20 546,81 546,203 440,264 334,203 334,81" fill="none" stroke="{t['accent']}" stroke-width="0.7"/>
+    </g>
+    <g class="sigilRev" opacity="0.18">
+      <circle cx="440" cy="142" r="102" fill="none" stroke="{t['secondary']}" stroke-width="0.7" stroke-dasharray="2 7"/>
+      <polygon points="440,46 523,94 523,190 440,238 357,190 357,94" fill="none" stroke="{t['warn_hi']}" stroke-width="0.55" stroke-dasharray="8 12"/>
+    </g>
+
+    <!-- Latverian armored hood + visor silhouette -->
+    <g transform="translate(440, 144)" opacity="0.30">
+      <path d="M 0,-116 L 74,-76 L 104,34 L 66,114 L 0,128 L -66,114 L -104,34 L -74,-76 Z" fill="#0b120e" stroke="{t['accent']}" stroke-width="1.2"/>
+      <path d="M 0,-94 L 54,-60 L 62,26 L 40,88 L 0,100 L -40,88 L -62,26 L -54,-60 Z" fill="none" stroke="{t['secondary']}" stroke-width="0.95"/>
+      <path d="M -50,-18 L -10,-6 L 0,-26 L 10,-6 L 50,-18" fill="none" stroke="{t['secondary']}" stroke-width="1.1"/>
+      <line x1="0" y1="-94" x2="0" y2="100" stroke="{t['accent']}" stroke-width="0.8" stroke-opacity="0.55"/>
       <!-- Glowing emerald eye slits -->
-      <polygon points="-44,-6 -16,0 -20,8 -42,3" fill="{t['accent_hi']}" class="slit"/>
-      <polygon points="44,-6 16,0 20,8 42,3" fill="{t['accent_hi']}" class="slit"/>
+      <polygon points="-44,-6 -15,0 -19,8 -42,3" fill="{t['accent_hi']}" class="slit"/>
+      <polygon points="44,-6 15,0 19,8 42,3" fill="{t['accent_hi']}" class="slit"/>
       <!-- Steel jaw vents -->
-      <g stroke="{t['secondary']}" stroke-width="1.1" stroke-opacity="0.75">
-        <line x1="-22" y1="42" x2="-22" y2="76"/>
-        <line x1="-11" y1="40" x2="-11" y2="82"/>
-        <line x1="11" y1="40" x2="11" y2="82"/>
-        <line x1="22" y1="42" x2="22" y2="76"/>
+      <g stroke="{t['secondary']}" stroke-width="1" stroke-opacity="0.72">
+        <line x1="-22" y1="42" x2="-22" y2="74"/>
+        <line x1="-11" y1="40" x2="-11" y2="80"/>
+        <line x1="11" y1="40" x2="11" y2="80"/>
+        <line x1="22" y1="42" x2="22" y2="74"/>
       </g>
     </g>
 
+    <!-- Drifting emerald energy embers -->
+    {ember_svg}
+
+    <!-- Sweeping horizontal Latverian scanner beam -->
+    <rect x="0" y="-20" width="880" height="14" fill="url(#scanBeam)" opacity="0.22">
+      <animate attributeName="y" values="-18;290;290" keyTimes="0;0.7;1" dur="6.4s" repeatCount="indefinite"/>
+    </rect>
+
     <!-- Corner armored clasp brackets -->
-    <g stroke="{t['accent']}" stroke-width="1.6" fill="none">
+    <g stroke="{t['accent']}" stroke-width="1.4" fill="none" stroke-opacity="0.88">
       <path d="M 18 46 L 18 24 L 30 14 L 54 14"/>
       <path d="M 826 14 L 850 14 L 862 24 L 862 46"/>
-      <path d="M 18 232 L 18 254 L 30 264 L 54 264"/>
-      <path d="M 826 264 L 850 264 L 862 254 L 862 232"/>
+      <path d="M 18 238 L 18 260 L 30 270 L 54 270"/>
+      <path d="M 826 270 L 850 270 L 862 260 L 862 238"/>
     </g>
-    <!-- Clasp rivets -->
-    <circle cx="32" cy="24" r="2" fill="{t['secondary']}" opacity="0.6"/>
-    <circle cx="848" cy="24" r="2" fill="{t['secondary']}" opacity="0.6"/>
-    <circle cx="32" cy="254" r="2" fill="{t['secondary']}" opacity="0.6"/>
-    <circle cx="848" cy="254" r="2" fill="{t['secondary']}" opacity="0.6"/>
+    <circle cx="32" cy="24" r="1.8" fill="{t['secondary']}" opacity="0.55"/>
+    <circle cx="848" cy="24" r="1.8" fill="{t['secondary']}" opacity="0.55"/>
+    <circle cx="32" cy="260" r="1.8" fill="{t['secondary']}" opacity="0.55"/>
+    <circle cx="848" cy="260" r="1.8" fill="{t['secondary']}" opacity="0.55"/>
 
     <!-- Top HUD -->
     <g font-family="{MONO}" font-size="9.5" letter-spacing="1.2">
-      <circle cx="56" cy="34" r="3.4" fill="{t['accent_hi']}" class="pulse"/>
-      <text x="66" y="37.5" fill="{t['ink']}" font-weight="600">DOOMSDAY</text>
-      <text x="148" y="37.5" fill="{t['ink3']}">EARTH-616 · LATVERIA PROTOCOL</text>
-      <text x="824" y="37.5" text-anchor="end" fill="{t['warn_hi']}">INCURSION · NIGHT SHIFT</text>
+      <circle cx="56" cy="34" r="3.2" fill="{t['accent_hi']}" class="pulse"/>
+      <text x="66" y="37.5" fill="{t['ink']}" font-weight="500">doomsday</text>
+      <text x="148" y="37.5" fill="{t['ink3']}">earth-616 · latveria protocol</text>
+      <text x="824" y="37.5" text-anchor="end" fill="{t['warn_hi']}">incursion · night shift</text>
     </g>
 
-    <!-- Primary Title -->
-    <text x="440" y="128" text-anchor="middle" font-family="{SANS}" font-size="48" font-weight="700" letter-spacing="2.2" fill="{t['ink']}">AYUSHMAAN SINGH</text>
-
-    <!-- Dark translucent pill behind tagline so it reads with razor clarity over visor -->
-    <rect x="242" y="148" width="396" height="28" rx="4" fill="#0b0f0d" fill-opacity="0.72" stroke="{t['accent_soft']}" stroke-width="0.9"/>
-    <g text-anchor="middle">
-      <text x="440" y="166" class="tag t1">builds native macOS tools in SwiftUI</text>
-      <text x="440" y="166" class="tag t2">shoots vintage CCD compact cameras</text>
-      <text x="440" y="166" class="tag t3">night-owl coding in C, Python &amp; Swift</text>
-      <text x="440" y="166" class="tag t4">wrenches on bikes between commits</text>
+    <!-- Hero Title: Baked Copperplate Light vector glyphs with Doom forge + metallic sheen + micro-slice glitch -->
+    <!-- Soft outer emerald halo -->
+    <g transform="translate({title_x:.1f}, {title_y:.1f})" opacity="0.45" filter="url(#doomGlow)">
+      <use href="#titleGlyphs" fill="none" stroke="{t['accent_hi']}" stroke-width="1.6"/>
+    </g>
+    <!-- Main brushed-titanium metallic fill with animated diagonal sheen -->
+    <g transform="translate({title_x:.1f}, {title_y:.1f})" class="titleFill">
+      <use href="#titleGlyphs" fill="url(#doomMetal)"/>
+    </g>
+    <!-- Forged-in emerald hairline stroke -->
+    <g transform="translate({title_x:.1f}, {title_y:.1f})" class="titleStroke">
+      <use href="#titleGlyphs" fill="none" stroke="{t['accent_hi']}" stroke-width="0.95" stroke-linejoin="round"/>
+    </g>
+    <!-- Brief incursion glitch slice echoes -->
+    <g clip-path="url(#sliceA)" class="glitchA">
+      <g transform="translate({title_x:.1f}, {title_y:.1f})">
+        <use href="#titleGlyphs" fill="{t['accent_hi']}"/>
+      </g>
+    </g>
+    <g clip-path="url(#sliceB)" class="glitchB">
+      <g transform="translate({title_x:.1f}, {title_y:.1f})">
+        <use href="#titleGlyphs" fill="{t['warn_hi']}"/>
+      </g>
     </g>
 
-    <text x="440" y="205" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="1.6" fill="{t['ink2']}">B.TECH CSE · GRAPHIC ERA · DEHRADUN</text>
+    <!-- Vertical mechanical scroll-reel tagline ticker (zero fade!) -->
+    <g transform="translate(246, 152)">
+      <rect x="0" y="0" width="388" height="30" rx="4" fill="#0a0e0c" fill-opacity="0.86" stroke="{t['accent_soft']}" stroke-width="0.9"/>
+      <!-- Tiny pinned emerald prompt caret -->
+      <text x="9" y="19" font-family="{MONO}" font-size="11.5" fill="{t['accent_hi']}" opacity="0.9">›</text>
+      <!-- Clipped vertical scrolling stack -->
+      <g clip-path="url(#reelClip)">
+        <g class="reel">
+        {reel_items}
+        </g>
+      </g>
+      <!-- Soft inner top & bottom shadows so lines roll cleanly in/out -->
+      <rect x="1" y="1" width="386" height="5" fill="url(#reelFadeTop)"/>
+      <rect x="1" y="24" width="386" height="5" fill="url(#reelFadeBot)"/>
+      <!-- Tiny right-side reel indicator -->
+      <rect x="378" y="8" width="2" height="14" rx="1" fill="{t['line_hi']}"/>
+      <rect x="378" y="8" width="2" height="4" rx="1" fill="{t['accent_hi']}">
+        <animate attributeName="y" values="8;11.3;14.6;18;8" keyTimes="0;0.25;0.5;0.75;1" dur="13s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <text x="440" y="209" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="1.6" fill="{t['ink2']}">b.tech cse  ·  graphic era  ·  dehradun</text>
 
     <!-- Bottom armored telemetry bar -->
-    <line x1="54" y1="234" x2="826" y2="234" stroke="{t['line_hi']}" stroke-width="0.9"/>
-    <line x1="54" y1="234" x2="290" y2="234" stroke="{t['accent']}" stroke-width="2"/>
-    <line x1="720" y1="234" x2="826" y2="234" stroke="{t['warn']}" stroke-width="2"/>
-    <text x="56" y="252" font-family="{MONO}" font-size="9" letter-spacing="1.1" fill="{t['ink3']}">DSC-WX150 · APPLE SILICON · C / PYTHON / SWIFT</text>
-    <text x="824" y="252" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="1.1" fill="{t['accent_hi']}">FILE 026 · ACTIVE</text>
+    <line x1="54" y1="238" x2="826" y2="238" stroke="{t['line_hi']}" stroke-width="0.9"/>
+    <line x1="54" y1="238" x2="290" y2="238" stroke="{t['accent']}" stroke-width="1.8"/>
+    <line x1="720" y1="238" x2="826" y2="238" stroke="{t['warn']}" stroke-width="1.8"/>
+    <text x="56" y="256" font-family="{MONO}" font-size="9" letter-spacing="1.0" fill="{t['ink3']}">dsc-wx150 · apple silicon · c / python / swift</text>
+    <text x="824" y="256" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="1.0" fill="{t['accent_hi']}">file 026 · active</text>
   </g>
-  <rect x="0.5" y="0.5" width="879" height="277" rx="10" fill="none" stroke="{t['line_hi']}" stroke-width="1"/>
-</svg>"""
-
-
-def build_hero_bunker(t: dict[str, str]) -> str:
-    # Diagonal hazard chevron ticks along top-left & bottom-right + radar sweep rings + CRT scanlines
-    chev_top = "".join(
-        f'<polygon points="{24 + i * 16},0 {32 + i * 16},0 {22 + i * 16},10 {14 + i * 16},10" fill="{t["accent"]}" fill-opacity="0.72"/>'
-        for i in range(9)
-    )
-    chev_bot = "".join(
-        f'<polygon points="{716 + i * 16},268 {724 + i * 16},268 {714 + i * 16},278 {706 + i * 16},278" fill="{t["secondary"]}" fill-opacity="0.52"/>'
-        for i in range(9)
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-label="Ayushmaan Singh — Doomsday Bunker Terminal Banner">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['hero_bg1']}"/>
-      <stop offset="56%" stop-color="{t['hero_bg2']}"/>
-      <stop offset="100%" stop-color="{t['hero_bg3']}"/>
-    </linearGradient>
-    <radialGradient id="oxGlow" cx="79%" cy="54%" r="44%">
-      <stop offset="0%" stop-color="{t['accent_hi']}" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="{t['hero_bg2']}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="mochaGlow" cx="16%" cy="24%" r="44%">
-      <stop offset="0%" stop-color="{t['secondary']}" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="{t['hero_bg2']}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="4" y2="0" stroke="#ebe2d3" stroke-width="0.6" stroke-opacity="0.04"/>
-    </pattern>
-    <clipPath id="clip"><rect x="0.5" y="0.5" width="879" height="277" rx="8"/></clipPath>
-    <style>
-      .pulse {{ animation: p 1.8s ease-in-out infinite; }}
-      .sweep {{ transform-origin: 735px 144px; animation: spin 7s linear infinite; }}
-      .tag {{ opacity: 0; font-family: {MONO}; font-size: 12.5px; fill: {t['secondary']}; letter-spacing: 0.4px; }}
-      .t1 {{ opacity: 1; animation: c1 16s ease-in-out infinite; }}
-      .t2 {{ animation: c2 16s ease-in-out infinite; }}
-      .t3 {{ animation: c3 16s ease-in-out infinite; }}
-      .t4 {{ animation: c4 16s ease-in-out infinite; }}
-      @keyframes p {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.2; }} }}
-      @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
-      @keyframes c1 {{ 0%, 21% {{ opacity: 1; }} 25%, 96% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
-      @keyframes c2 {{ 0%, 24% {{ opacity: 0; }} 28%, 46% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-      @keyframes c3 {{ 0%, 49% {{ opacity: 0; }} 53%, 71% {{ opacity: 1; }} 75%, 100% {{ opacity: 0; }} }}
-      @keyframes c4 {{ 0%, 74% {{ opacity: 0; }} 78%, 96% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
-    </style>
-  </defs>
-  <g clip-path="url(#clip)">
-    <rect width="880" height="278" fill="url(#bg)"/>
-    <rect width="880" height="278" fill="url(#mochaGlow)"/>
-    <rect width="880" height="278" fill="url(#oxGlow)"/>
-    <rect width="880" height="278" fill="url(#scan)"/>
-    {chev_top}
-    {chev_bot}
-
-    <!-- Radar / Fallout Telemetry Scope (right side) -->
-    <g>
-      <circle cx="735" cy="144" r="108" fill="none" stroke="{t['line_hi']}" stroke-width="0.9"/>
-      <circle cx="735" cy="144" r="76" fill="none" stroke="{t['line_hi']}" stroke-width="0.7" stroke-dasharray="3 5"/>
-      <circle cx="735" cy="144" r="44" fill="none" stroke="{t['accent_soft']}" stroke-width="0.8"/>
-      <line x1="620" y1="144" x2="850" y2="144" stroke="{t['line_hi']}" stroke-width="0.6"/>
-      <line x1="735" y1="29" x2="735" y2="259" stroke="{t['line_hi']}" stroke-width="0.6"/>
-      <g class="sweep">
-        <path d="M 735 144 L 735 36 A 108 108 0 0 1 808 65 Z" fill="{t['accent']}" fill-opacity="0.14"/>
-        <line x1="735" y1="144" x2="735" y2="36" stroke="{t['accent_hi']}" stroke-width="1.2" stroke-opacity="0.7"/>
-      </g>
-      <!-- Signal blips -->
-      <circle cx="774" cy="112" r="3" fill="{t['accent_hi']}" class="pulse"/>
-      <circle cx="696" cy="176" r="2.2" fill="{t['secondary']}" opacity="0.8"/>
-    </g>
-
-    <!-- Left-aligned bunker terminal typography -->
-    <g font-family="{MONO}" font-size="9.5" letter-spacing="1.2">
-      <circle cx="42" cy="40" r="3.4" fill="{t['accent_hi']}" class="pulse"/>
-      <text x="53" y="43.5" fill="{t['accent_hi']}" font-weight="600">SIGNAL LOCKED</text>
-      <text x="176" y="43.5" fill="{t['ink3']}">// FREQ 104.7 MHz · LAST BROADCAST</text>
-    </g>
-
-    <line x1="38" y1="58" x2="590" y2="58" stroke="{t['line_hi']}" stroke-width="0.9"/>
-
-    <text x="38" y="122" font-family="{SANS}" font-size="47" font-weight="700" letter-spacing="-0.6" fill="{t['ink']}">Ayushmaan Singh</text>
-
-    <g>
-      <text x="38" y="156" fill="{t['accent_hi']}" font-family="{MONO}" font-size="12.5" font-weight="600">&gt;_</text>
-      <text x="62" y="156" class="tag t1">builds native macOS tools in SwiftUI</text>
-      <text x="62" y="156" class="tag t2">shoots vintage CCD compact cameras</text>
-      <text x="62" y="156" class="tag t3">night-owl coding in C, Python &amp; Swift</text>
-      <text x="62" y="156" class="tag t4">wrenches on bikes between commits</text>
-    </g>
-
-    <text x="38" y="186" font-family="{MONO}" font-size="10" letter-spacing="1.2" fill="{t['ink3']}">GRID 30.3165°N 78.0322°E  ·  DEHRADUN  ·  B.TECH CSE</text>
-
-    <!-- Bottom status strip -->
-    <rect x="38" y="216" width="540" height="32" rx="4" fill="{t['bg2']}" stroke="{t['line_hi']}" stroke-width="0.8"/>
-    <text x="52" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink2']}">STATUS:</text>
-    <text x="104" y="236" font-family="{MONO}" font-size="9.5" fill="{t['accent_hi']}">NIGHT SHIFT</text>
-    <text x="200" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink3']}">|</text>
-    <text x="218" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink2']}">OPTICS:</text>
-    <text x="272" y="236" font-family="{MONO}" font-size="9.5" fill="{t['secondary']}">WX150 / W110</text>
-    <text x="372" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink3']}">|</text>
-    <text x="390" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink2']}">HOST:</text>
-    <text x="432" y="236" font-family="{MONO}" font-size="9.5" fill="{t['ink']}">APPLE SILICON</text>
-  </g>
-  <rect x="0.5" y="0.5" width="879" height="277" rx="8" fill="none" stroke="{t['line_hi']}" stroke-width="1"/>
-</svg>"""
-
-
-def build_hero_mfdoom(t: dict[str, str]) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-label="Ayushmaan Singh — MF DOOM Zine Banner">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t['hero_bg1']}"/>
-      <stop offset="55%" stop-color="{t['hero_bg2']}"/>
-      <stop offset="100%" stop-color="{t['hero_bg3']}"/>
-    </linearGradient>
-    <pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="{t['ink']}" fill-opacity="0.06"/>
-      <circle cx="7" cy="7" r="0.8" fill="{t['accent']}" fill-opacity="0.07"/>
-    </pattern>
-    <radialGradient id="oliveAura" cx="81%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="{t['accent_hi']}" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="{t['hero_bg2']}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="clip"><rect x="0.5" y="0.5" width="879" height="277" rx="6"/></clipPath>
-    <style>
-      .pulse {{ animation: p 2.2s ease-in-out infinite; }}
-      .tag {{ opacity: 0; font-family: {MONO}; font-size: 12px; fill: {t['ink']}; letter-spacing: 0.7px; }}
-      .t1 {{ opacity: 1; animation: c1 16s ease-in-out infinite; }}
-      .t2 {{ animation: c2 16s ease-in-out infinite; }}
-      .t3 {{ animation: c3 16s ease-in-out infinite; }}
-      .t4 {{ animation: c4 16s ease-in-out infinite; }}
-      @keyframes p {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-      @keyframes c1 {{ 0%, 21% {{ opacity: 1; }} 25%, 96% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
-      @keyframes c2 {{ 0%, 24% {{ opacity: 0; }} 28%, 46% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-      @keyframes c3 {{ 0%, 49% {{ opacity: 0; }} 53%, 71% {{ opacity: 1; }} 75%, 100% {{ opacity: 0; }} }}
-      @keyframes c4 {{ 0%, 74% {{ opacity: 0; }} 78%, 96% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
-    </style>
-  </defs>
-  <g clip-path="url(#clip)">
-    <rect width="880" height="278" fill="url(#bg)"/>
-    <rect width="880" height="278" fill="url(#halftone)"/>
-    <rect width="880" height="278" fill="url(#oliveAura)"/>
-
-    <!-- Comic double inner border -->
-    <rect x="12" y="12" width="856" height="254" rx="3" fill="none" stroke="{t['ink']}" stroke-width="1" stroke-opacity="0.22"/>
-    <rect x="16" y="16" width="848" height="246" rx="2" fill="none" stroke="{t['secondary']}" stroke-width="0.6" stroke-opacity="0.3"/>
-
-    <!-- Top comic strip stamp bar -->
-    <rect x="16" y="16" width="848" height="28" fill="{t['bg3']}" fill-opacity="0.85"/>
-    <line x1="16" y1="44" x2="864" y2="44" stroke="{t['line_hi']}" stroke-width="1"/>
-    <text x="32" y="34" font-family="{MONO}" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="{t['accent_hi']}">SIDE A · ISSUE 026</text>
-    <text x="440" y="34" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="1.6" fill="{t['ink2']}">ALL CAPS · NIGHT SHIFT</text>
-    <text x="848" y="34" text-anchor="end" font-family="{MONO}" font-size="9.5" letter-spacing="1.2" fill="{t['warn_hi']}">DEHRADUN · 2026</text>
-
-    <!-- Stylized original geometric gladiator metal mask (right feature) -->
-    <g transform="translate(722, 152)">
-      <circle r="86" fill="{t['bg2']}" stroke="{t['line_hi']}" stroke-width="1.2"/>
-      <circle r="76" fill="none" stroke="{t['accent']}" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.55"/>
-      <!-- Dome brow + cheeks + angular nasal guard -->
-      <path d="M -48,-18 Q -46,-62 0,-64 Q 46,-62 48,-18 L 44,18 Q 34,42 18,52 L 10,6 L 0,24 L -10,6 L -18,52 Q -34,42 -44,18 Z"
-            fill="#6b645c" fill-opacity="0.28" stroke="{t['ink']}" stroke-width="1.5" stroke-linejoin="round"/>
-      <!-- Forehead emerald gem -->
-      <polygon points="0,-54 6,-44 0,-34 -6,-44" fill="{t['accent_hi']}" stroke="{t['bg']}" stroke-width="1"/>
-      <!-- Curved cheek tusk-fins -->
-      <path d="M -42,8 Q -28,24 -12,48" fill="none" stroke="{t['ink2']}" stroke-width="1.2"/>
-      <path d="M 42,8 Q 28,24 12,48" fill="none" stroke="{t['ink2']}" stroke-width="1.2"/>
-      <!-- Shadowed visor eye cutouts -->
-      <path d="M -38,-14 Q -24,-22 -10,-12 Q -22,-2 -38,-8 Z" fill="{t['bg']}" stroke="{t['ink']}" stroke-width="1.1"/>
-      <path d="M 38,-14 Q 24,-22 10,-12 Q 22,-2 38,-8 Z" fill="{t['bg']}" stroke="{t['ink']}" stroke-width="1.1"/>
-      <!-- Metallic sheen line -->
-      <path d="M -30,-42 Q 0,-56 30,-42" fill="none" stroke="{t['ink']}" stroke-width="0.9" stroke-opacity="0.45"/>
-      <!-- Red side seal dot -->
-      <circle cx="0" cy="64" r="2.8" fill="{t['warn_hi']}" class="pulse"/>
-    </g>
-
-    <!-- Left-aligned bold ALL-CAPS zine headline -->
-    <g>
-      <rect x="44" y="72" width="142" height="19" rx="2" fill="{t['warn']}"/>
-      <text x="53" y="85" font-family="{MONO}" font-size="9" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">FEAT. B.TECH CSE</text>
-
-      <text x="44" y="142" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="1.2" fill="{t['ink']}">AYUSHMAAN</text>
-      <text x="44" y="186" font-family="{SANS}" font-size="42" font-weight="800" letter-spacing="2.8" fill="{t['accent_hi']}">SINGH</text>
-
-      <rect x="44" y="204" width="440" height="28" rx="3" fill="{t['bg3']}" stroke="{t['secondary']}" stroke-width="0.9"/>
-      <g>
-        <text x="58" y="222" class="tag t1">BUILDS NATIVE MACOS TOOLS IN SWIFTUI</text>
-        <text x="58" y="222" class="tag t2">SHOOTS VINTAGE CCD COMPACT CAMERAS</text>
-        <text x="58" y="222" class="tag t3">NIGHT-OWL CODING: C, PYTHON &amp; SWIFT</text>
-        <text x="58" y="222" class="tag t4">WRENCHES ON BIKES BETWEEN COMMITS</text>
-      </g>
-    </g>
-  </g>
-  <rect x="0.5" y="0.5" width="879" height="277" rx="6" fill="none" stroke="{t['ink']}" stroke-width="1.3" stroke-opacity="0.45"/>
+  <rect x="0.5" y="0.5" width="879" height="283" rx="10" fill="none" stroke="{t['line_hi']}" stroke-width="1"/>
 </svg>"""
 
 
 def build_link_pill(out_dir: Path, t: dict[str, str], filename: str, label: str, sub: str, icon_path: str, accent: bool = False) -> None:
     r = t["radius"]
     border = t["accent_soft"] if accent else t["line"]
-    dot = f'<circle cx="192" cy="21" r="2.6" fill="{t["accent_hi"]}"/>' if accent else ""
+    dot = (
+        f'<circle cx="192" cy="21" r="2.6" fill="{t["accent_hi"]}">'
+        f'<animate attributeName="opacity" values="1;0.28;1" dur="2.6s" repeatCount="indefinite"/></circle>'
+        if accent else ""
+    )
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="210" height="42" viewBox="0 0 210 42" role="img" aria-label="{esc(label)}">
   <rect x="0.5" y="0.5" width="209" height="41" rx="{r}" fill="{t['bg']}" stroke="{border}" stroke-width="1"/>
-  <g transform="translate(17, 12.5)" stroke="{t['accent_hi'] if accent else t['secondary']}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <g transform="translate(17, 12.5)" stroke="{t['accent_hi'] if accent else t['secondary']}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
     {icon_path}
   </g>
-  <text x="43" y="20" font-family="{SANS}" font-size="12" font-weight="600" fill="{t['ink']}">{esc(label)}</text>
-  <text x="43" y="33" font-family="{MONO}" font-size="8.6" fill="{t['ink3']}">{esc(sub)}</text>
+  <text x="43" y="19.5" font-family="{MONO}" font-size="11.2" font-weight="500" letter-spacing="0.2" fill="{t['ink']}">{esc(label.lower())}</text>
+  <text x="43" y="32.5" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">{esc(sub)}</text>
   {dot}
 </svg>"""
     write_svg(out_dir, filename, svg)
 
 
 def build_links(out_dir: Path, t: dict[str, str]) -> None:
-    # Exact links confirmed by user: Email (shown), Instagram, Spotify, LinkedIn
     build_link_pill(
-        out_dir, t, "link-email.svg",
-        "Email",
-        "singh.ayushmaan.2008",
+        out_dir, t, "link-email.svg", "email", "singh.ayushmaan.2008",
         '<rect x="1" y="2.5" width="15" height="12" rx="2"/><path d="M1.5 3.5L8.5 9l7-5.5"/>',
         accent=True,
     )
     build_link_pill(
-        out_dir, t, "link-instagram.svg",
-        "Instagram",
-        "@teen.spiritphase",
+        out_dir, t, "link-instagram.svg", "instagram", "@teen.spiritphase",
         f'<rect x="1.5" y="1.5" width="14" height="14" rx="4"/><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="12.5" cy="4.5" r="0.8" fill="{t["secondary"]}" stroke="none"/>',
     )
     build_link_pill(
-        out_dir, t, "link-spotify.svg",
-        "Spotify",
-        "on rotation",
+        out_dir, t, "link-spotify.svg", "spotify", "on rotation",
         '<circle cx="8.5" cy="8.5" r="7"/><path d="M4.8 6.8c2.6-.7 5.3-.5 7.4.6M5.4 9.5c2.1-.5 4.2-.4 5.9.5M6.1 12c1.6-.4 3.2-.2 4.5.4"/>',
     )
     build_link_pill(
-        out_dir, t, "link-linkedin.svg",
-        "LinkedIn",
-        "ayushmaan-singh",
+        out_dir, t, "link-linkedin.svg", "linkedin", "ayushmaan-singh",
         '<rect x="1.5" y="1.5" width="14" height="14" rx="2.5"/><path d="M5.2 7.2V12M5.2 4.8v.1M8.5 12V7.2M8.5 8.8c0-1.6 3.5-1.9 3.5.4V12"/>',
     )
 
@@ -504,42 +427,48 @@ def build_about(t: dict[str, str], stats: dict) -> str:
     sw = t["swatches"].split(",")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" role="img" aria-label="About and Current Focus">
   <rect x="0.5" y="0.5" width="532" height="235" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="26" y="34" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="{t['accent_hi']}">// WHOAMI</text>
+  <text x="26" y="34" font-family="{MONO}" font-size="10.2" font-weight="500" letter-spacing="1.0" fill="{t['accent_hi']}">about</text>
   <text x="506" y="34" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t['ink3']}">est. may 2026</text>
   <line x1="26" y1="45" x2="506" y2="45" stroke="{t['line']}" stroke-width="1"/>
+  <line x1="26" y1="45" x2="96" y2="45" stroke="{t['accent']}" stroke-width="1.2">
+    <animate attributeName="x1" values="26;436;26" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="96;506;96" dur="9s" repeatCount="indefinite"/>
+  </line>
 
-  <text x="26" y="75" font-family="{MONO}" font-size="12.5" fill="{t['ink']}">1st-year B.Tech CSE undergrad at Graphic Era, Dehradun.</text>
-  <text x="26" y="100" font-family="{MONO}" font-size="12.5" fill="{t['ink2']}">I like building small, sharp tools that solve annoyances I</text>
-  <text x="26" y="121" font-family="{MONO}" font-size="12.5" fill="{t['ink2']}">actually hit — from offloading 50p AVCHD clips off an old</text>
-  <text x="26" y="142" font-family="{MONO}" font-size="12.5" fill="{t['ink2']}">Sony Cyber-shot on Apple Silicon to taming noisy college</text>
-  <text x="26" y="163" font-family="{MONO}" font-size="12.5" fill="{t['ink2']}">WhatsApp groups with on-device Apple Intelligence.</text>
+  <text x="26" y="75" font-family="{MONO}" font-size="12" font-weight="400" fill="{t['ink']}">1st-year B.Tech CSE undergrad at Graphic Era, Dehradun.</text>
+  <text x="26" y="100" font-family="{MONO}" font-size="11.5" fill="{t['ink2']}">I build small, sharp tools that solve annoyances I actually</text>
+  <text x="26" y="121" font-family="{MONO}" font-size="11.5" fill="{t['ink2']}">hit — from offloading 50p AVCHD clips off an old Sony</text>
+  <text x="26" y="142" font-family="{MONO}" font-size="11.5" fill="{t['ink2']}">Cyber-shot on Apple Silicon to taming noisy college WhatsApp</text>
+  <text x="26" y="163" font-family="{MONO}" font-size="11.5" fill="{t['ink2']}">groups with on-device Apple Intelligence.</text>
 
   <line x1="26" y1="186" x2="506" y2="186" stroke="{t['line']}" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="26" y="211" font-family="{MONO}" font-size="10.5" fill="{t['ink3']}">core stack:</text>
-  <text x="110" y="211" font-family="{MONO}" font-size="10.5" fill="{t['secondary']}">C  ·  Python  ·  SwiftUI  ·  FFmpeg  ·  ExifTool</text>
-  <text x="506" y="211" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{t['accent_hi']}">night-owl: {stats['night_owl_pct']}%</text>
+  <text x="26" y="211" font-family="{MONO}" font-size="10" fill="{t['ink3']}">core:</text>
+  <text x="72" y="211" font-family="{MONO}" font-size="10" fill="{t['secondary']}">C · Python · SwiftUI · FFmpeg · ExifTool</text>
+  <text x="506" y="211" text-anchor="end" font-family="{MONO}" font-size="10" fill="{t['accent_hi']}">night-owl: {stats['night_owl_pct']}%</text>
 
   <rect x="546.5" y="0.5" width="333" height="150" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="570" y="34" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="{t['accent_hi']}">// RIGHT NOW</text>
-  <circle cx="854" cy="30" r="3" fill="{t['accent_hi']}"/>
+  <text x="570" y="34" font-family="{MONO}" font-size="10.2" font-weight="500" letter-spacing="1.0" fill="{t['accent_hi']}">now</text>
+  <circle cx="854" cy="30" r="3" fill="{t['accent_hi']}">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
   <line x1="570" y1="45" x2="856" y2="45" stroke="{t['line']}" stroke-width="1"/>
 
-  <g font-family="{MONO}" font-size="11.5">
-    <circle cx="574" cy="68" r="2.6" fill="{t['accent_hi']}"/>
-    <text x="586" y="72" fill="{t['ink']}" font-weight="600">shipping</text>
+  <g font-family="{MONO}" font-size="11">
+    <circle cx="574" cy="68" r="2.4" fill="{t['accent_hi']}"/>
+    <text x="586" y="72" fill="{t['ink']}" font-weight="500">shipping</text>
     <text x="662" y="72" fill="{t['ink2']}">macOS apps &amp; web games</text>
 
-    <circle cx="574" cy="96" r="2.6" fill="{t['secondary']}"/>
-    <text x="586" y="100" fill="{t['ink']}" font-weight="600">learning</text>
+    <circle cx="574" cy="96" r="2.4" fill="{t['secondary']}"/>
+    <text x="586" y="100" fill="{t['ink']}" font-weight="500">learning</text>
     <text x="662" y="100" fill="{t['ink2']}">C systems, OOP &amp; Python</text>
 
-    <circle cx="574" cy="124" r="2.6" fill="{t['warn_hi']}"/>
-    <text x="586" y="128" fill="{t['ink']}" font-weight="600">tinkering</text>
+    <circle cx="574" cy="124" r="2.4" fill="{t['warn_hi']}"/>
+    <text x="586" y="128" fill="{t['ink']}" font-weight="500">tinkering</text>
     <text x="662" y="128" fill="{t['ink2']}">DIY electronics · CCD</text>
   </g>
 
   <rect x="546.5" y="164.5" width="333" height="71" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="570" y="189" font-family="{MONO}" font-size="8.4" letter-spacing="0.9" fill="{t['ink3']}">{esc(t['palette_label'])}</text>
+  <text x="570" y="189" font-family="{MONO}" font-size="8.6" letter-spacing="0.8" fill="{t['ink3']}">{esc(t['palette_label'])}</text>
   <g transform="translate(570, 200)">
     <rect x="0" y="0" width="48" height="20" rx="4" fill="{sw[0]}" stroke="{t['line']}" stroke-width="0.6"/>
     <rect x="56" y="0" width="48" height="20" rx="4" fill="{sw[1]}"/>
@@ -573,19 +502,19 @@ def project_card(
     r = t["radius"]
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="{esc(title)}">
   <rect x="0.5" y="0.5" width="431" height="247" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="18" y="24" font-family="{MONO}" font-size="9.5" letter-spacing="1" fill="{t['accent_hi']}">{esc(frame_no)}</text>
-  <text x="414" y="24" text-anchor="end" font-family="{MONO}" font-size="9.5" letter-spacing="0.8" fill="{t['ink3']}">{esc(badge)}</text>
+  <text x="18" y="24" font-family="{MONO}" font-size="9.2" letter-spacing="0.9" fill="{t['accent_hi']}">{esc(frame_no)}</text>
+  <text x="414" y="24" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="0.7" fill="{t['ink3']}">{esc(badge)}</text>
   <g transform="translate(16, 34)">
-    <rect x="0" y="0" width="400" height="114" rx="{max(4, int(r) - 2)}" fill="{t['bg2']}" stroke="{t['line']}" stroke-width="1"/>
+    <rect x="0" y="0" width="400" height="114" rx="8" fill="{t['bg2']}" stroke="{t['line']}" stroke-width="1"/>
     {preview_svg}
   </g>
-  <text x="18" y="176" font-family="{SANS}" font-size="16" font-weight="600" fill="{t['ink']}">{esc(title)}</text>
-  <text x="414" y="175" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t['secondary']}">{esc(meta_right)}</text>
-  <text x="18" y="198" font-family="{SANS}" font-size="11.5" fill="{t['ink2']}">{esc(tagline1)}</text>
-  <text x="18" y="214" font-family="{SANS}" font-size="11.5" fill="{t['ink2']}">{esc(tagline2)}</text>
+  <text x="18" y="176" font-family="{MONO}" font-size="14" font-weight="500" letter-spacing="0.1" fill="{t['ink']}">{esc(title)}</text>
+  <text x="414" y="175" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t['secondary']}">{esc(meta_right)}</text>
+  <text x="18" y="198" font-family="{MONO}" font-size="10" fill="{t['ink2']}">{esc(tagline1)}</text>
+  <text x="18" y="214" font-family="{MONO}" font-size="10" fill="{t['ink2']}">{esc(tagline2)}</text>
   <line x1="18" y1="226" x2="414" y2="226" stroke="{t['line']}" stroke-width="0.8"/>
-  <text x="18" y="239" font-family="{MONO}" font-size="9.5" fill="{t['ink3']}">{esc(stack)}</text>
-  <text x="414" y="239" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t['accent_hi']}">open repo ↗</text>
+  <text x="18" y="239" font-family="{MONO}" font-size="9" fill="{t['ink3']}">{esc(stack)}</text>
+  <text x="414" y="239" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t['accent_hi']}">open repo ↗</text>
 </svg>"""
     write_svg(out_dir, filename, svg)
 
@@ -593,76 +522,87 @@ def project_card(
 def build_projects(out_dir: Path, t: dict[str, str]) -> None:
     p = t["frame_prefix"]
     sony_preview = f"""
-      <circle cx="14" cy="14" r="3" fill="{t['accent_hi']}"/><circle cx="25" cy="14" r="3" fill="{t['secondary']}"/><circle cx="36" cy="14" r="3" fill="{t['ink4']}"/>
-      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t['ink3']}">Sony Memories Mac · DSC-WX150</text>
+      <circle cx="14" cy="14" r="2.8" fill="{t['accent_hi']}"/><circle cx="24" cy="14" r="2.8" fill="{t['secondary']}"/><circle cx="34" cy="14" r="2.8" fill="{t['ink4']}"/>
+      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">sony memories mac · dsc-wx150</text>
       <line x1="0" y1="26" x2="400" y2="26" stroke="{t['line']}" stroke-width="0.8"/>
-      <rect x="20" y="42" width="90" height="54" rx="5" fill="{t['bg3']}" stroke="{t['secondary']}" stroke-width="1"/>
+      <rect x="20" y="42" width="90" height="54" rx="5" fill="{t['bg3']}" stroke="{t['secondary']}" stroke-width="0.9"/>
       <path d="M90 42 L110 42 L110 54 Z" fill="{t['bg2']}"/>
-      <text x="65" y="64" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="600" fill="{t['ink']}">AVCHD</text>
-      <text x="65" y="79" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['ink3']}">.MTS 50p · DCIM</text>
-      <line x1="115" y1="69" x2="146" y2="69" stroke="{t['secondary']}" stroke-width="1.2"/>
+      <text x="65" y="64" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="500" fill="{t['ink']}">AVCHD</text>
+      <text x="65" y="79" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['ink3']}">.MTS 50p · DCIM</text>
+      <line x1="115" y1="69" x2="146" y2="69" stroke="{t['line_hi']}" stroke-width="1.2"/>
       <polygon points="150,69 144,65.5 144,72.5" fill="{t['secondary']}"/>
       <rect x="155" y="42" width="92" height="54" rx="5" fill="{t['bg3']}" stroke="{t['accent_soft']}" stroke-width="1.1"/>
-      <text x="201" y="64" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="600" fill="{t['ink']}">-c:v copy</text>
-      <text x="201" y="79" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['accent_hi']}">zero re-encode</text>
-      <line x1="252" y1="69" x2="283" y2="69" stroke="{t['secondary']}" stroke-width="1.2"/>
+      <text x="201" y="64" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="500" fill="{t['ink']}">-c:v copy</text>
+      <text x="201" y="79" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['accent_hi']}">zero re-encode</text>
+      <line x1="252" y1="69" x2="283" y2="69" stroke="{t['line_hi']}" stroke-width="1.2"/>
       <polygon points="287,69 281,65.5 281,72.5" fill="{t['secondary']}"/>
-      <rect x="292" y="42" width="88" height="54" rx="5" fill="{t['bg3']}" stroke="{t['line_hi']}" stroke-width="1"/>
-      <text x="336" y="62" text-anchor="middle" font-family="{MONO}" font-size="9" font-weight="600" fill="{t['ink']}">2026-12-22/</text>
-      <text x="336" y="77" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['ok']}">● .mp4  ready</text>
+      <rect x="292" y="42" width="88" height="54" rx="5" fill="{t['bg3']}" stroke="{t['line_hi']}" stroke-width="0.9"/>
+      <text x="336" y="62" text-anchor="middle" font-family="{MONO}" font-size="8.8" font-weight="500" fill="{t['ink']}">2026-12-22/</text>
+      <text x="336" y="77" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['ok']}">● .mp4 ready</text>
+      <!-- Animated data packet flowing through the pipeline -->
+      <circle cx="115" cy="69" r="2.6" fill="{t['accent_hi']}">
+        <animate attributeName="cx" values="114;147;147" keyTimes="0;0.45;1" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2;0.5" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="252" cy="69" r="2.6" fill="{t['accent_hi']}">
+        <animate attributeName="cx" values="251;284;284" keyTimes="0;0.45;1" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.2;0.5" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+      </circle>
     """
     project_card(
-        out_dir, t, "project-sony.svg", f"{p} 01", "Sony-Memories-Mac", "MACOS · SWIFTUI",
-        "Lightweight PlayMemories Home replacement for Apple Silicon.",
-        "Incremental SHA-256 imports, EXIF sorting & lossless 50p MP4.",
-        "SwiftUI · FFmpeg · ExifTool", "Dec 2026", sony_preview,
+        out_dir, t, "project-sony.svg", f"{p} 01", "Sony-Memories-Mac", "macos · swiftui",
+        "PlayMemories Home replacement for Apple Silicon.",
+        "SHA-256 imports, EXIF sorting & lossless 50p MP4.",
+        "SwiftUI · FFmpeg · ExifTool", "dec 2026", sony_preview,
     )
 
     wwut_preview = f"""
-      <circle cx="14" cy="14" r="3" fill="{t['accent_hi']}"/><circle cx="25" cy="14" r="3" fill="{t['secondary']}"/><circle cx="36" cy="14" r="3" fill="{t['ink4']}"/>
-      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t['ink3']}">WhatWeUpTo! · Official + Unofficial</text>
+      <circle cx="14" cy="14" r="2.8" fill="{t['accent_hi']}"/><circle cx="24" cy="14" r="2.8" fill="{t['secondary']}"/><circle cx="34" cy="14" r="2.8" fill="{t['ink4']}"/>
+      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">whatweupto · official + unofficial</text>
       <line x1="0" y1="26" x2="400" y2="26" stroke="{t['line']}" stroke-width="0.8"/>
       <rect x="18" y="36" width="364" height="21" rx="4" fill="{t['bg3']}" stroke="{t['line_hi']}" stroke-width="0.7"/>
-      <rect x="27" y="42" width="9" height="9" rx="2" fill="none" stroke="{t['accent_hi']}" stroke-width="1.2"/>
-      <text x="44" y="50" font-family="{MONO}" font-size="8.6" fill="{t['ink']}">PCS154 quiz postponed to Friday 10:00</text>
-      <text x="372" y="50" text-anchor="end" font-family="{MONO}" font-size="7.5" fill="{t['secondary']}">OFFICIAL</text>
+      <rect x="27" y="42" width="9" height="9" rx="2" fill="none" stroke="{t['accent_hi']}" stroke-width="1.1"/>
+      <text x="44" y="50" font-family="{MONO}" font-size="8.4" fill="{t['ink']}">PCS154 quiz postponed to Friday 10:00</text>
+      <text x="372" y="50" text-anchor="end" font-family="{MONO}" font-size="7.2" fill="{t['secondary']}">official</text>
       <rect x="18" y="61" width="364" height="21" rx="4" fill="{t['bg3']}" stroke="{t['line']}" stroke-width="0.7"/>
-      <rect x="27" y="67" width="9" height="9" rx="2" fill="none" stroke="{t['secondary']}" stroke-width="1.2"/>
-      <text x="44" y="75" font-family="{MONO}" font-size="8.6" fill="{t['ink']}">Lab 4 notes uploaded — Drive link found</text>
-      <text x="372" y="75" text-anchor="end" font-family="{MONO}" font-size="7.5" fill="{t['ink3']}">UNOFF.</text>
+      <rect x="27" y="67" width="9" height="9" rx="2" fill="none" stroke="{t['secondary']}" stroke-width="1.1"/>
+      <text x="44" y="75" font-family="{MONO}" font-size="8.4" fill="{t['ink']}">Lab 4 notes uploaded — Drive link found</text>
+      <text x="372" y="75" text-anchor="end" font-family="{MONO}" font-size="7.2" fill="{t['ink3']}">unoff.</text>
       <rect x="18" y="86" width="364" height="19" rx="4" fill="{t['bg']}" stroke="{t['line']}" stroke-width="0.6" stroke-dasharray="3 3"/>
-      <text x="27" y="99" font-family="{MONO}" font-size="8.2" fill="{t['ink3']}">BS filter dropped 47 noise msgs  ·  on-device AI</text>
-      <text x="372" y="99" text-anchor="end" font-family="{MONO}" font-size="8" fill="{t['ok']}">● LOCAL</text>
+      <text x="27" y="99" font-family="{MONO}" font-size="8.1" fill="{t['ink3']}">bs filter dropped 47 noise msgs · on-device ai</text>
+      <text x="372" y="99" text-anchor="end" font-family="{MONO}" font-size="7.8" fill="{t['ok']}"><tspan><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>●</tspan> local</text>
     """
     project_card(
-        out_dir, t, "project-whatweupto.svg", f"{p} 02", "WhatWeUpTo", "MACOS · PWA",
-        "Turns noisy WhatsApp class groups into a read-to-clear list.",
-        "2-stage BS filter with Apple Intelligence & optional Gemini.",
-        "SwiftUI · FoundationModels · Glass UI", "Dec 2026", wwut_preview,
+        out_dir, t, "project-whatweupto.svg", f"{p} 02", "WhatWeUpTo", "macos · pwa",
+        "Noisy WhatsApp class groups into a clean checklist.",
+        "2-stage BS filter with Apple Intelligence & Gemini.",
+        "SwiftUI · FoundationModels · Glass UI", "dec 2026", wwut_preview,
     )
 
     sb_preview = f"""
-      <circle cx="14" cy="14" r="3" fill="{t['accent_hi']}"/><circle cx="25" cy="14" r="3" fill="{t['secondary']}"/><circle cx="36" cy="14" r="3" fill="{t['ink4']}"/>
-      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t['ink3']}">ROOM: X7K2 · ZERO-INSTALL LAN / WS</text>
+      <circle cx="14" cy="14" r="2.8" fill="{t['accent_hi']}"/><circle cx="24" cy="14" r="2.8" fill="{t['secondary']}"/><circle cx="34" cy="14" r="2.8" fill="{t['ink4']}"/>
+      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">room: x7k2 · zero-install lan / ws</text>
       <line x1="0" y1="26" x2="400" y2="26" stroke="{t['line']}" stroke-width="0.8"/>
       <rect x="22" y="38" width="108" height="64" rx="5" fill="{t['bg3']}" stroke="{t['line_hi']}" stroke-width="0.9"/>
-      <text x="76" y="57" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['ink3']}">PLAYER 01</text>
-      <text x="76" y="75" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{t['ink']}">REAL PROMPT</text>
-      <text x="76" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.5" fill="{t['secondary']}">projection ok</text>
-      <rect x="146" y="34" width="108" height="70" rx="5" fill="{t['bg']}" stroke="{t['accent']}" stroke-width="1.3"/>
-      <text x="200" y="54" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['accent_hi']}">● IMPOSTER</text>
-      <text x="200" y="74" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{t['ink']}">FAKE PROMPT</text>
-      <text x="200" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.5" fill="{t['ink3']}">withheld on wire</text>
+      <text x="76" y="57" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['ink3']}">player 01</text>
+      <text x="76" y="75" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="500" fill="{t['ink']}">REAL PROMPT</text>
+      <text x="76" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.3" fill="{t['secondary']}">projection ok</text>
+      <rect x="146" y="34" width="108" height="70" rx="5" fill="{t['bg']}" stroke="{t['accent_hi']}" stroke-width="1.2">
+        <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+      <text x="200" y="54" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['accent_hi']}">● imposter</text>
+      <text x="200" y="74" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="500" fill="{t['ink']}">FAKE PROMPT</text>
+      <text x="200" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.3" fill="{t['ink3']}">withheld on wire</text>
       <rect x="270" y="38" width="108" height="64" rx="5" fill="{t['bg3']}" stroke="{t['line_hi']}" stroke-width="0.9"/>
-      <text x="324" y="57" text-anchor="middle" font-family="{MONO}" font-size="8" fill="{t['ink3']}">PLAYER 03</text>
-      <text x="324" y="75" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="600" fill="{t['ink']}">REAL PROMPT</text>
-      <text x="324" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.5" fill="{t['secondary']}">vote · 00:24</text>
+      <text x="324" y="57" text-anchor="middle" font-family="{MONO}" font-size="7.8" fill="{t['ink3']}">player 03</text>
+      <text x="324" y="75" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="500" fill="{t['ink']}">REAL PROMPT</text>
+      <text x="324" y="91" text-anchor="middle" font-family="{MONO}" font-size="7.3" fill="{t['secondary']}">vote · 00:24</text>
     """
     project_card(
-        out_dir, t, "project-sussybaka.svg", f"{p} 03", "SussyBaka", "NODE · WEBSOCKET",
-        "Phone bluff & imposter party game — tap a link and play.",
-        "Pure RFC 6455 WebSockets, server timers & custom JSON packs.",
-        "JavaScript · Raw WS · Docker", "Dec 2026", sb_preview,
+        out_dir, t, "project-sussybaka.svg", f"{p} 03", "SussyBaka", "node · websocket",
+        "Zero-install phone bluff & imposter party game.",
+        "Raw RFC 6455 WebSockets, timers & custom packs.",
+        "JavaScript · Raw WS · Docker", "dec 2026", sb_preview,
     )
 
     bars = [20, 31, 17, 41, 34, 47, 26]
@@ -672,23 +612,23 @@ def build_projects(out_dir: Path, t: dict[str, str]) -> None:
         col = t["accent_hi"] if i == 5 else (t["secondary"] if i == 3 else t["line_hi"])
         bar_els.append(f'<rect x="{bx}" y="{99 - h}" width="14" height="{h}" rx="2" fill="{col}"/>')
     rms_preview = f"""
-      <circle cx="14" cy="14" r="3" fill="{t['accent_hi']}"/><circle cx="25" cy="14" r="3" fill="{t['secondary']}"/><circle cx="36" cy="14" r="3" fill="{t['ink4']}"/>
-      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t['ink3']}">project.py · PCS154 PBL</text>
+      <circle cx="14" cy="14" r="2.8" fill="{t['accent_hi']}"/><circle cx="24" cy="14" r="2.8" fill="{t['secondary']}"/><circle cx="34" cy="14" r="2.8" fill="{t['ink4']}"/>
+      <text x="200" y="17" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">project.py · pcs154 pbl</text>
       <line x1="0" y1="26" x2="400" y2="26" stroke="{t['line']}" stroke-width="0.8"/>
       <rect x="18" y="36" width="176" height="68" rx="5" fill="{t['bg3']}" stroke="{t['line']}" stroke-width="0.8"/>
-      <text x="28" y="52" font-family="{MONO}" font-size="8.2" fill="{t['secondary']}">$ python3 project.py</text>
-      <text x="28" y="67" font-family="{MONO}" font-size="8" fill="{t['ink2']}">FoodItem -&gt; Main / Drink</text>
-      <text x="28" y="81" font-family="{MONO}" font-size="8" fill="{t['ink2']}">saved  -&gt; orders.txt</text>
-      <text x="28" y="95" font-family="{MONO}" font-size="8" fill="{t['ok']}">OOP · File I/O · Charts</text>
-      <text x="216" y="42" font-family="{MONO}" font-size="7.5" letter-spacing="0.5" fill="{t['ink3']}">CATEGORY REVENUE</text>
+      <text x="28" y="52" font-family="{MONO}" font-size="8.1" fill="{t['secondary']}">$ python3 project.py</text>
+      <text x="28" y="67" font-family="{MONO}" font-size="7.9" fill="{t['ink2']}">FoodItem -&gt; Main / Drink</text>
+      <text x="28" y="81" font-family="{MONO}" font-size="7.9" fill="{t['ink2']}">saved  -&gt; orders.txt</text>
+      <text x="28" y="95" font-family="{MONO}" font-size="7.9" fill="{t['ok']}">OOP · File I/O · Charts</text>
+      <text x="216" y="42" font-family="{MONO}" font-size="7.4" letter-spacing="0.5" fill="{t['ink3']}">category revenue</text>
       <line x1="212" y1="99" x2="380" y2="99" stroke="{t['line_hi']}" stroke-width="0.8"/>
       {''.join(bar_els)}
     """
     project_card(
-        out_dir, t, "project-rms.svg", f"{p} 04", "restaurant-management-system", "PYTHON · OOP · ★ 1",
-        "Menu categories, order billing & Matplotlib sales insights.",
-        "Lead Dev for 1st-sem PBL course with persistent file storage.",
-        "Python · OOP · Matplotlib", "Nov 2026", rms_preview,
+        out_dir, t, "project-rms.svg", f"{p} 04", "restaurant-mgmt-system", "python · oop · ★ 1",
+        "Menu categories, billing & Matplotlib sales charts.",
+        "Lead Dev for 1st-sem PBL with persistent storage.",
+        "Python · OOP · Matplotlib", "nov 2026", rms_preview,
     )
 
     lp = t["lab_prefix"]
@@ -699,10 +639,10 @@ def build_projects(out_dir: Path, t: dict[str, str]) -> None:
     ]:
         svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="62" viewBox="0 0 432 62" role="img" aria-label="{esc(name)}">
   <rect x="0.5" y="0.5" width="431" height="61" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="18" y="25" font-family="{MONO}" font-size="8.6" letter-spacing="0.8" fill="{t['accent_hi']}">{esc(code)}</text>
-  <text x="90" y="25" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{t['ink']}">{esc(name)}</text>
-  <text x="414" y="25" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t['ink3']}">{esc(lang)}</text>
-  <text x="18" y="45" font-family="{MONO}" font-size="10.2" fill="{t['ink2']}">{esc(desc)}</text>
+  <text x="18" y="25" font-family="{MONO}" font-size="8.6" letter-spacing="0.7" fill="{t['accent_hi']}">{esc(code)}</text>
+  <text x="86" y="25" font-family="{MONO}" font-size="12.5" font-weight="500" fill="{t['ink']}">{esc(name)}</text>
+  <text x="414" y="25" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t['ink3']}">{esc(lang)}</text>
+  <text x="18" y="45" font-family="{MONO}" font-size="9.8" fill="{t['ink2']}">{esc(desc)}</text>
   <text x="414" y="45" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t['accent_hi']}">↗</text>
 </svg>"""
         write_svg(out_dir, fname, svg)
@@ -712,11 +652,11 @@ def chip_row(t: dict[str, str], x: int, y: int, labels: list[str], dot_color: st
     out = []
     cx = x
     for lbl in labels:
-        w = max(48, int(len(lbl) * 6.5) + 26)
+        w = max(48, int(len(lbl) * 6.4) + 26)
         out.append(
-            f'<rect x="{cx}" y="{y}" width="{w}" height="26" rx="{max(3, int(t["radius"]) - 4)}" fill="{t["bg2"]}" stroke="{t["line"]}" stroke-width="0.9"/>'
-            f'<circle cx="{cx + 11}" cy="{y + 13}" r="2.2" fill="{dot_color}"/>'
-            f'<text x="{cx + 20}" y="{y + 17}" font-family="{MONO}" font-size="10.5" fill="{t["ink"]}">{esc(lbl)}</text>'
+            f'<rect x="{cx}" y="{y}" width="{w}" height="26" rx="6" fill="{t["bg2"]}" stroke="{t["line"]}" stroke-width="0.9"/>'
+            f'<circle cx="{cx + 11}" cy="{y + 13}" r="2.1" fill="{dot_color}"/>'
+            f'<text x="{cx + 20}" y="{y + 16.5}" font-family="{MONO}" font-size="10.2" font-weight="400" fill="{t["ink"]}">{esc(lbl)}</text>'
         )
         cx += w + 8
     return "\n  ".join(out)
@@ -726,7 +666,7 @@ def build_toolkit(t: dict[str, str]) -> str:
     r = t["radius"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="222" viewBox="0 0 880 222" role="img" aria-label="Toolkit, Hardware and Setup">
   <rect x="0.5" y="0.5" width="292" height="221" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="20" y="30" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['secondary']}">CODE &amp; MEDIA PIPELINE</text>
+  <text x="20" y="30" font-family="{MONO}" font-size="9.8" font-weight="500" letter-spacing="0.9" fill="{t['secondary']}">code &amp; media pipeline</text>
   <line x1="20" y1="41" x2="272" y2="41" stroke="{t['line']}" stroke-width="1"/>
   {chip_row(t, 20, 56, ["C", "Python", "SwiftUI"], t["accent_hi"])}
   {chip_row(t, 20, 91, ["JavaScript", "HTML / CSS"], t["secondary"])}
@@ -734,7 +674,7 @@ def build_toolkit(t: dict[str, str]) -> str:
   {chip_row(t, 20, 161, ["Node.js", "RFC 6455"], t["ink3"])}
 
   <rect x="304.5" y="0.5" width="292" height="221" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="324" y="30" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['secondary']}">SETUP &amp; ENVIRONMENT</text>
+  <text x="324" y="30" font-family="{MONO}" font-size="9.8" font-weight="500" letter-spacing="0.9" fill="{t['secondary']}">setup &amp; environment</text>
   <line x1="324" y1="41" x2="576" y2="41" stroke="{t['line']}" stroke-width="1"/>
   {chip_row(t, 324, 56, ["Apple Silicon (macOS)"], t["accent_hi"])}
   {chip_row(t, 324, 91, ["Xcode", "VS Code"], t["secondary"])}
@@ -742,7 +682,7 @@ def build_toolkit(t: dict[str, str]) -> str:
   {chip_row(t, 324, 161, ["CrossOver", "Whisky"], t["ink3"])}
 
   <rect x="608.5" y="0.5" width="271" height="221" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="628" y="30" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['secondary']}">GLASS &amp; BENCH</text>
+  <text x="628" y="30" font-family="{MONO}" font-size="9.8" font-weight="500" letter-spacing="0.9" fill="{t['secondary']}">glass &amp; bench</text>
   <line x1="628" y1="41" x2="859" y2="41" stroke="{t['line']}" stroke-width="1"/>
   {chip_row(t, 628, 56, ["Sony DSC-WX150"], t["accent_hi"])}
   {chip_row(t, 628, 91, ["Sony DSC-W110"], t["secondary"])}
@@ -766,11 +706,13 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
         fill = t["bar_night"] if (is_night and cnt > 0) else (t["bar_day"] if cnt > 0 else t["bg3"])
         bar_els.append(f'<rect x="{bx:.1f}" y="{chart_y_bot - bh}" width="{bar_w}" height="{bh}" rx="2" fill="{fill}" fill-opacity="0.95"/>')
         if h % 3 == 0 or h == 23:
-            bar_els.append(f'<text x="{bx + bar_w/2:.1f}" y="256" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="{t["ink3"]}">{h:02d}</text>')
+            bar_els.append(f'<text x="{bx + bar_w/2:.1f}" y="256" text-anchor="middle" font-family="{MONO}" font-size="8.4" fill="{t["ink3"]}">{h:02d}</text>')
 
     night_bands = (
-        f'<rect x="{chart_x0 - 2}" y="{chart_y_bot - chart_h - 6}" width="{5 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3"/>'
-        f'<rect x="{chart_x0 + 22 * (bar_w + gap) - 2:.1f}" y="{chart_y_bot - chart_h - 6}" width="{2 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3"/>'
+        f'<rect x="{chart_x0 - 2}" y="{chart_y_bot - chart_h - 6}" width="{5 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
+        f'<animate attributeName="fill-opacity" values="0.04;0.12;0.04" dur="3.8s" repeatCount="indefinite"/></rect>'
+        f'<rect x="{chart_x0 + 22 * (bar_w + gap) - 2:.1f}" y="{chart_y_bot - chart_h - 6}" width="{2 * (bar_w + gap) - gap + 4:.1f}" height="{chart_h + 10}" rx="3" fill="{t["accent"]}" fill-opacity="0.07" stroke="{t["accent_soft"]}" stroke-width="0.6" stroke-dasharray="2 3">'
+        f'<animate attributeName="fill-opacity" values="0.04;0.12;0.04" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>'
     )
 
     lcols = t["lang_colors"].split(",")
@@ -798,24 +740,24 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
     for val, lbl, sub, col in kpis:
         kpi_els.append(
             f'<rect x="{kx + 0.5}" y="0.5" width="210" height="90" rx="{r}" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1"/>'
-            f'<text x="{kx + 20}" y="44" font-family="{SANS}" font-size="30" font-weight="700" letter-spacing="-0.8" fill="{col}">{esc(val)}</text>'
-            f'<text x="{kx + 20}" y="64" font-family="{MONO}" font-size="10.5" fill="{t["ink2"]}">{esc(lbl)}</text>'
-            f'<text x="{kx + 20}" y="79" font-family="{MONO}" font-size="9" fill="{t["ink3"]}">{esc(sub)}</text>'
+            f'<text x="{kx + 20}" y="44" font-family="{MONO}" font-size="28" font-weight="500" letter-spacing="-0.8" fill="{col}">{esc(val)}</text>'
+            f'<text x="{kx + 20}" y="64" font-family="{MONO}" font-size="10" fill="{t["ink2"]}">{esc(lbl)}</text>'
+            f'<text x="{kx + 20}" y="79" font-family="{MONO}" font-size="8.8" fill="{t["ink3"]}">{esc(sub)}</text>'
         )
         kx += 223
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="282" viewBox="0 0 880 282" role="img" aria-label="GitHub Telemetry and Night-Owl Rhythm">
   {''.join(kpi_els)}
   <rect x="0.5" y="104.5" width="512" height="177" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="24" y="128" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.1" fill="{t['secondary']}">COMMIT RHYTHM BY HOUR (IST)</text>
-  <text x="488" y="128" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t['night_label']}">■ 22:00 – 04:59 ({stats['night_owl_commits']}/{stats['total_commits']})</text>
+  <text x="24" y="128" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">commit rhythm by hour (ist)</text>
+  <text x="488" y="128" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['night_label']}">■ 22:00 – 04:59 ({stats['night_owl_commits']}/{stats['total_commits']})</text>
   {night_bands}
   {''.join(bar_els)}
-  <text x="24" y="272" font-family="{MONO}" font-size="8.5" fill="{t['ink3']}">auto-updated via GitHub Actions · {esc(stats['updated_at'])}</text>
+  <text x="24" y="272" font-family="{MONO}" font-size="8.4" fill="{t['ink3']}">auto-updated via github actions · {esc(stats['updated_at'])}</text>
 
   <rect x="524.5" y="104.5" width="355" height="177" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
-  <text x="546" y="128" font-family="{MONO}" font-size="10" font-weight="600" letter-spacing="1.1" fill="{t['secondary']}">LANGUAGES</text>
-  <text x="854" y="128" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t['ink3']}">original repos</text>
+  <text x="546" y="128" font-family="{MONO}" font-size="9.6" font-weight="500" letter-spacing="0.8" fill="{t['secondary']}">languages</text>
+  <text x="854" y="128" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t['ink3']}">original repos</text>
   {''.join(lang_els)}
 </svg>"""
 
@@ -823,11 +765,11 @@ def build_telemetry(t: dict[str, str], stats: dict) -> str:
 def build_logbook(t: dict[str, str]) -> str:
     r = t["radius"]
     milestones = [
-        ("2026.05", "Joined GitHub", "Started account", "from Dehradun", False),
-        ("2026.08", "First-Year Labs", "C & Python", "core coursework", False),
-        ("2026.10", "PBL Lead Dev", "Restaurant system", "OOP & analytics", False),
-        ("2026.12", "Native SwiftUI", "Sony Memories Mac", "& WhatWeUpTo!", True),
-        ("2026.12", "Multiplayer", "SussyBaka", "raw WebSockets", True),
+        ("2026.05", "joined github", "started account", "from dehradun", False),
+        ("2026.08", "first-year labs", "c & python", "core coursework", False),
+        ("2026.10", "pbl lead dev", "restaurant system", "oop & analytics", False),
+        ("2026.12", "native swiftui", "sony memories mac", "& whatweupto!", True),
+        ("2026.12", "multiplayer", "sussybaka", "raw websockets", True),
     ]
     nodes = []
     xs = [90, 265, 440, 615, 790]
@@ -836,16 +778,21 @@ def build_logbook(t: dict[str, str]) -> str:
         ring = f'<circle cx="{x}" cy="44" r="9" fill="{t["accent"]}" fill-opacity="0.22"/>' if active else ""
         nodes.append(
             f'{ring}'
-            f'<circle cx="{x}" cy="44" r="4.5" fill="{dot_fill}" stroke="{t["bg"]}" stroke-width="1.5"/>'
-            f'<text x="{x}" y="27" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["accent_hi"] if active else t["ink3"]}">{date}</text>'
-            f'<text x="{x}" y="70" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="600" fill="{t["ink"]}">{esc(title)}</text>'
-            f'<text x="{x}" y="87" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["ink2"]}">{esc(l1)}</text>'
-            f'<text x="{x}" y="101" text-anchor="middle" font-family="{MONO}" font-size="9.5" fill="{t["ink3"]}">{esc(l2)}</text>'
+            f'<circle cx="{x}" cy="44" r="4.2" fill="{dot_fill}" stroke="{t["bg"]}" stroke-width="1.5"/>'
+            f'<text x="{x}" y="27" text-anchor="middle" font-family="{MONO}" font-size="9.2" fill="{t["accent_hi"] if active else t["ink3"]}">{date}</text>'
+            f'<text x="{x}" y="70" text-anchor="middle" font-family="{MONO}" font-size="10.8" font-weight="500" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="{x}" y="87" text-anchor="middle" font-family="{MONO}" font-size="9.2" fill="{t["ink2"]}">{esc(l1)}</text>'
+            f'<text x="{x}" y="101" text-anchor="middle" font-family="{MONO}" font-size="9.2" fill="{t["ink3"]}">{esc(l2)}</text>'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="122" viewBox="0 0 880 122" role="img" aria-label="2026 Build Logbook Timeline">
   <rect x="0.5" y="0.5" width="879" height="121" rx="{r}" fill="{t['bg']}" stroke="{t['line']}" stroke-width="1"/>
   <line x1="60" y1="44" x2="820" y2="44" stroke="{t['line_hi']}" stroke-width="1.2"/>
   <line x1="615" y1="44" x2="820" y2="44" stroke="{t['accent']}" stroke-width="1.6" stroke-opacity="0.8"/>
+  <!-- Traveling energy pulse along timeline track -->
+  <circle cx="60" cy="44" r="3" fill="{t['accent_hi']}" opacity="0.9">
+    <animate attributeName="cx" values="60;820" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.9;1" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
   {''.join(nodes)}
 </svg>"""
 
@@ -853,18 +800,18 @@ def build_logbook(t: dict[str, str]) -> str:
 def build_afterhours(t: dict[str, str]) -> str:
     r = t["radius"]
     cards = [
-        (0, 0, "01", "ON ROTATION", "alt · indie · hip-hop",
+        (0, 0, "01", "on rotation", "alt · indie · rap",
          ["Radiohead · Arctic Monkeys · Nirvana", "Lana Del Rey · Laufey · Olivia Dean", "Chaar Diwari · Arpit Bala · Gini · Pritam"]),
-        (1, 0, "02", "CINEMA", "psychological & surreal",
-         ["Fight Club  ·  Whiplash", "Taxi Driver  ·  Being John Malkovich", "dark pacing, sharp cuts, late viewings"]),
-        (2, 0, "03", "GARAGE & SCALE", "bikes · die-cast",
+        (1, 0, "02", "cinema", "psych & surreal",
+         ["Fight Club · Whiplash", "Taxi Driver · Being John Malkovich", "dark pacing, sharp cuts, late viewings"]),
+        (2, 0, "03", "garage & scale", "bikes · die-cast",
          ["Activa 6G · CB350RS", "Classic 350 · XSR155", "Hot Wheels · die-cast · RC drift cars"]),
-        (0, 1, "04", "STORY GAMES", "single-player",
+        (0, 1, "04", "story games", "single-player",
          ["GTA IV & V · Subnautica: Below Zero", "LiS 2 · Heavy Rain · Tomb Raider", "DDLC · DBZ: Kakarot · NFS MW '12"]),
-        (1, 1, "05", "COMPETITIVE", "online queue",
-         ["Valorant  ·  FIFA  ·  PUBG", "Dragon Ball FighterZ · Phasmophobia", "macOS gaming via CrossOver / Whisky"]),
-        (2, 1, "06", "IRON & FUEL", "gym · sports",
-         ["Gym · PPL / Upper split", "Football  ·  arm wrestling", "High-protein cooking & nutrition"]),
+        (1, 1, "05", "competitive", "online queue",
+         ["Valorant · FIFA · PUBG", "Dragon Ball FighterZ · Phasmophobia", "macOS gaming via CrossOver / Whisky"]),
+        (2, 1, "06", "iron & fuel", "gym · sports",
+         ["Gym · PPL / Upper split", "Football · arm wrestling", "High-protein cooking & nutrition"]),
     ]
     els = []
     cw, ch = 285, 118
@@ -872,18 +819,18 @@ def build_afterhours(t: dict[str, str]) -> str:
         x = col * (cw + 12.5)
         y = row * (ch + 12)
         text_els = "".join(
-            f'<text x="{x + 18}" y="{y + 62 + idx * 19}" font-family="{MONO}" font-size="9.5" fill="{t["ink2"] if idx < 2 else t["ink3"]}">{esc(line)}</text>'
+            f'<text x="{x + 18}" y="{y + 62 + idx * 19}" font-family="{MONO}" font-size="9.2" fill="{t["ink2"] if idx < 2 else t["ink3"]}">{esc(line)}</text>'
             for idx, line in enumerate(lines)
         )
         els.append(
             f'<rect x="{x + 0.5:.1f}" y="{y + 0.5:.1f}" width="{cw}" height="{ch}" rx="{r}" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1"/>'
-            f'<text x="{x + 18}" y="{y + 26}" font-family="{MONO}" font-size="9.5" font-weight="600" fill="{t["accent_hi"]}">{num}</text>'
-            f'<text x="{x + 38}" y="{y + 26}" font-family="{SANS}" font-size="12.5" font-weight="700" letter-spacing="0.4" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="{x + 18}" y="{y + 26}" font-family="{MONO}" font-size="9.2" font-weight="500" fill="{t["accent_hi"]}">{num}</text>'
+            f'<text x="{x + 38}" y="{y + 26}" font-family="{MONO}" font-size="11.5" font-weight="500" letter-spacing="0.4" fill="{t["ink"]}">{esc(title)}</text>'
             f'<text x="{x + cw - 16}" y="{y + 25.5}" text-anchor="end" font-family="{MONO}" font-size="8.2" fill="{t["ink3"]}">{esc(sub)}</text>'
             f'<line x1="{x + 18}" y1="{y + 37}" x2="{x + cw - 16}" y2="{y + 37}" stroke="{t["line"]}" stroke-width="0.9"/>'
             + text_els
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="249" viewBox="0 0 880 249" role="img" aria-label="After Hours: Music, Cinema, Games, Garage and Training">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="249" viewBox="0 0 880 249" role="img" aria-label="After Hours">
   {''.join(els)}
 </svg>"""
 
@@ -892,37 +839,30 @@ def build_footer(t: dict[str, str]) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="52" viewBox="0 0 880 52" role="img" aria-label="Footer">
   <defs>
     <style>
-      .blink {{ animation: b 1.6s steps(1) infinite; }}
+      .blink {{ animation: b 1.5s steps(1) infinite; }}
       @keyframes b {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.2; }} }}
     </style>
   </defs>
   <line x1="20" y1="12" x2="860" y2="12" stroke="{t['line']}" stroke-width="1" stroke-dasharray="3 5"/>
-  <text x="440" y="37.5" text-anchor="middle" font-family="{MONO}" font-size="10.2" letter-spacing="0.9" fill="{t['ink3']}"><tspan fill="{t['accent_hi']}" class="blink">●</tspan>  {esc(t['footer_text'])}  <tspan fill="{t['secondary']}" class="blink">_</tspan></text>
+  <text x="440" y="37.5" text-anchor="middle" font-family="{MONO}" font-size="10.2" letter-spacing="0.8" fill="{t['ink3']}"><tspan fill="{t['accent_hi']}" class="blink">●</tspan>  {esc(t['footer_text'])}  <tspan fill="{t['secondary']}" class="blink">_</tspan></text>
 </svg>"""
 
 
 def generate(theme_name: str, out_dir: Path) -> None:
     t = THEMES[theme_name]
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
-    if theme_name == "avengers":
-        hero = build_hero_avengers(t)
-    elif theme_name == "bunker":
-        hero = build_hero_bunker(t)
-    else:
-        hero = build_hero_mfdoom(t)
-
-    write_svg(out_dir, "hero.svg", hero)
+    write_svg(out_dir, "hero.svg", build_hero_avengers(t))
     build_links(out_dir, t)
     write_svg(out_dir, "about.svg", build_about(t, stats))
-    build_section_bar(out_dir, t, "sec-projects.svg", "01", "Selected Work", "6 original repos · tap any card")
+    build_section_bar(out_dir, t, "sec-projects.svg", "01", "selected work", "6 original repos · tap any card")
     build_projects(out_dir, t)
-    build_section_bar(out_dir, t, "sec-toolkit.svg", "02", "Toolkit & Rig", "languages, mac setup & cameras")
+    build_section_bar(out_dir, t, "sec-toolkit.svg", "02", "toolkit & rig", "languages, mac setup & cameras")
     write_svg(out_dir, "toolkit.svg", build_toolkit(t))
-    build_section_bar(out_dir, t, "sec-telemetry.svg", "03", "Telemetry", "public activity · refreshed daily")
+    build_section_bar(out_dir, t, "sec-telemetry.svg", "03", "telemetry", "public activity · refreshed daily")
     write_svg(out_dir, "telemetry.svg", build_telemetry(t, stats))
-    build_section_bar(out_dir, t, "sec-logbook.svg", "04", "Logbook", "2026 milestones")
+    build_section_bar(out_dir, t, "sec-logbook.svg", "04", "logbook", "2026 milestones")
     write_svg(out_dir, "logbook.svg", build_logbook(t))
-    build_section_bar(out_dir, t, "sec-afterhours.svg", "05", "After Hours", "music · film · games · garage · iron")
+    build_section_bar(out_dir, t, "sec-afterhours.svg", "05", "after hours", "music · film · games · garage · iron")
     write_svg(out_dir, "afterhours.svg", build_afterhours(t))
     write_svg(out_dir, "footer.svg", build_footer(t))
     print(f"Generated [{theme_name}] SVGs in {out_dir}")

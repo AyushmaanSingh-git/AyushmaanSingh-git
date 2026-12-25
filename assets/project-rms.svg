@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="restaurant-management-system">
-  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1" fill="#5ec492">DOSSIER 04</text>
-  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="#6c7b72">PYTHON · OOP · ★ 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="restaurant-mgmt-system">
+  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.2" letter-spacing="0.9" fill="#5ec492">dossier 04</text>
+  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="0.7" fill="#67766d">python · oop · ★ 1</text>
   <g transform="translate(16, 34)">
-    <rect x="0" y="0" width="400" height="114" rx="8" fill="#131815" stroke="#252e29" stroke-width="1"/>
+    <rect x="0" y="0" width="400" height="114" rx="8" fill="#111613" stroke="#222b26" stroke-width="1"/>
     
-      <circle cx="14" cy="14" r="3" fill="#5ec492"/><circle cx="25" cy="14" r="3" fill="#a9b8ad"/><circle cx="36" cy="14" r="3" fill="#424f47"/>
-      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#6c7b72">project.py · PCS154 PBL</text>
-      <line x1="0" y1="26" x2="400" y2="26" stroke="#252e29" stroke-width="0.8"/>
-      <rect x="18" y="36" width="176" height="68" rx="5" fill="#1a211d" stroke="#252e29" stroke-width="0.8"/>
-      <text x="28" y="52" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#a9b8ad">$ python3 project.py</text>
-      <text x="28" y="67" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#9faeA4">FoodItem -&gt; Main / Drink</text>
-      <text x="28" y="81" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#9faeA4">saved  -&gt; orders.txt</text>
-      <text x="28" y="95" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#5ec492">OOP · File I/O · Charts</text>
-      <text x="216" y="42" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" letter-spacing="0.5" fill="#6c7b72">CATEGORY REVENUE</text>
-      <line x1="212" y1="99" x2="380" y2="99" stroke="#394a40" stroke-width="0.8"/>
-      <rect x="216" y="79" width="14" height="20" rx="2" fill="#394a40"/><rect x="239" y="68" width="14" height="31" rx="2" fill="#394a40"/><rect x="262" y="82" width="14" height="17" rx="2" fill="#394a40"/><rect x="285" y="58" width="14" height="41" rx="2" fill="#a9b8ad"/><rect x="308" y="65" width="14" height="34" rx="2" fill="#394a40"/><rect x="331" y="52" width="14" height="47" rx="2" fill="#5ec492"/><rect x="354" y="73" width="14" height="26" rx="2" fill="#394a40"/>
+      <circle cx="14" cy="14" r="2.8" fill="#5ec492"/><circle cx="24" cy="14" r="2.8" fill="#a6b5aa"/><circle cx="34" cy="14" r="2.8" fill="#3d4942"/>
+      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#67766d">project.py · pcs154 pbl</text>
+      <line x1="0" y1="26" x2="400" y2="26" stroke="#222b26" stroke-width="0.8"/>
+      <rect x="18" y="36" width="176" height="68" rx="5" fill="#171d19" stroke="#222b26" stroke-width="0.8"/>
+      <text x="28" y="52" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.1" fill="#a6b5aa">$ python3 project.py</text>
+      <text x="28" y="67" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.9" fill="#9aa89f">FoodItem -&gt; Main / Drink</text>
+      <text x="28" y="81" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.9" fill="#9aa89f">saved  -&gt; orders.txt</text>
+      <text x="28" y="95" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.9" fill="#5ec492">OOP · File I/O · Charts</text>
+      <text x="216" y="42" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.4" letter-spacing="0.5" fill="#67766d">category revenue</text>
+      <line x1="212" y1="99" x2="380" y2="99" stroke="#35443c" stroke-width="0.8"/>
+      <rect x="216" y="79" width="14" height="20" rx="2" fill="#35443c"/><rect x="239" y="68" width="14" height="31" rx="2" fill="#35443c"/><rect x="262" y="82" width="14" height="17" rx="2" fill="#35443c"/><rect x="285" y="58" width="14" height="41" rx="2" fill="#a6b5aa"/><rect x="308" y="65" width="14" height="34" rx="2" fill="#35443c"/><rect x="331" y="52" width="14" height="47" rx="2" fill="#5ec492"/><rect x="354" y="73" width="14" height="26" rx="2" fill="#35443c"/>
     
   </g>
-  <text x="18" y="176" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebe6">restaurant-management-system</text>
-  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#a9b8ad">Nov 2026</text>
-  <text x="18" y="198" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Menu categories, order billing &amp; Matplotlib sales insights.</text>
-  <text x="18" y="214" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Lead Dev for 1st-sem PBL course with persistent file storage.</text>
-  <line x1="18" y1="226" x2="414" y2="226" stroke="#252e29" stroke-width="0.8"/>
-  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#6c7b72">Python · OOP · Matplotlib</text>
-  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#5ec492">open repo ↗</text>
+  <text x="18" y="176" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="500" letter-spacing="0.1" fill="#e3eae5">restaurant-mgmt-system</text>
+  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#a6b5aa">nov 2026</text>
+  <text x="18" y="198" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9aa89f">Menu categories, billing &amp; Matplotlib sales charts.</text>
+  <text x="18" y="214" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#9aa89f">Lead Dev for 1st-sem PBL with persistent storage.</text>
+  <line x1="18" y1="226" x2="414" y2="226" stroke="#222b26" stroke-width="0.8"/>
+  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#67766d">Python · OOP · Matplotlib</text>
+  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" fill="#5ec492">open repo ↗</text>
 </svg>

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="42" viewBox="0 0 210 42" role="img" aria-label="Instagram">
-  <rect x="0.5" y="0.5" width="209" height="41" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <g transform="translate(17, 12.5)" stroke="#a9b8ad" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <rect x="1.5" y="1.5" width="14" height="14" rx="4"/><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="12.5" cy="4.5" r="0.8" fill="#a9b8ad" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="42" viewBox="0 0 210 42" role="img" aria-label="instagram">
+  <rect x="0.5" y="0.5" width="209" height="41" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <g transform="translate(17, 12.5)" stroke="#a6b5aa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="1.5" y="1.5" width="14" height="14" rx="4"/><circle cx="8.5" cy="8.5" r="3.2"/><circle cx="12.5" cy="4.5" r="0.8" fill="#a6b5aa" stroke="none"/>
   </g>
-  <text x="43" y="20" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e4ebe6">Instagram</text>
-  <text x="43" y="33" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#6c7b72">@teen.spiritphase</text>
+  <text x="43" y="19.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="500" letter-spacing="0.2" fill="#e3eae5">instagram</text>
+  <text x="43" y="32.5" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#67766d">@teen.spiritphase</text>
   
 </svg>

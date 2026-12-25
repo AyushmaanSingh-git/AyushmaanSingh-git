@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="36" viewBox="0 0 880 36" role="img" aria-label="Toolkit &amp; Rig">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="36" viewBox="0 0 880 36" role="img" aria-label="toolkit &amp; rig">
   
   <g>
-    <text x="2" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#5ec492">02</text>
-    <text x="26" y="20" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.2" fill="#e4ebe6">Toolkit &amp; Rig</text>
-    <text x="878" y="20" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.6" fill="#6c7b72">languages, mac setup &amp; cameras</text>
-    <line x1="2" y1="30" x2="878" y2="30" stroke="#252e29" stroke-width="1"/>
-    <line x1="2" y1="30" x2="78" y2="30" stroke="#3d9970" stroke-width="1.8"/>
+    <text x="2" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#5ec492">02</text>
+    <text x="26" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" letter-spacing="0.4" fill="#e3eae5">toolkit &amp; rig</text>
+    <text x="878" y="20" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.5" fill="#67766d">languages, mac setup &amp; cameras</text>
+    <line x1="2" y1="31" x2="878" y2="31" stroke="#222b26" stroke-width="1"/>
+    <line x1="2" y1="31" x2="70" y2="31" stroke="#348a63" stroke-width="1.5"/>
   </g>
 </svg>

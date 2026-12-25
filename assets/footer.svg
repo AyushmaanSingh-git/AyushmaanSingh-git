@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="52" viewBox="0 0 880 52" role="img" aria-label="Footer">
   <defs>
     <style>
-      .blink { animation: b 1.6s steps(1) infinite; }
+      .blink { animation: b 1.5s steps(1) infinite; }
       @keyframes b { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
     </style>
   </defs>
-  <line x1="20" y1="12" x2="860" y2="12" stroke="#252e29" stroke-width="1" stroke-dasharray="3 5"/>
-  <text x="440" y="37.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" letter-spacing="0.9" fill="#6c7b72"><tspan fill="#5ec492" class="blink">●</tspan>  end of transmission  ·  earth-616 / dehradun  <tspan fill="#a9b8ad" class="blink">_</tspan></text>
+  <line x1="20" y1="12" x2="860" y2="12" stroke="#222b26" stroke-width="1" stroke-dasharray="3 5"/>
+  <text x="440" y="37.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" letter-spacing="0.8" fill="#67766d"><tspan fill="#5ec492" class="blink">●</tspan>  end of transmission  ·  earth-616 / dehradun  <tspan fill="#a6b5aa" class="blink">_</tspan></text>
 </svg>

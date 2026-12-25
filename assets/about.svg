@@ -1,46 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" role="img" aria-label="About and Current Focus">
-  <rect x="0.5" y="0.5" width="532" height="235" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <text x="26" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#5ec492">// WHOAMI</text>
-  <text x="506" y="34" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#6c7b72">est. may 2026</text>
-  <line x1="26" y1="45" x2="506" y2="45" stroke="#252e29" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="532" height="235" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <text x="26" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" letter-spacing="1.0" fill="#5ec492">about</text>
+  <text x="506" y="34" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#67766d">est. may 2026</text>
+  <line x1="26" y1="45" x2="506" y2="45" stroke="#222b26" stroke-width="1"/>
+  <line x1="26" y1="45" x2="96" y2="45" stroke="#348a63" stroke-width="1.2">
+    <animate attributeName="x1" values="26;436;26" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="96;506;96" dur="9s" repeatCount="indefinite"/>
+  </line>
 
-  <text x="26" y="75" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#e4ebe6">1st-year B.Tech CSE undergrad at Graphic Era, Dehradun.</text>
-  <text x="26" y="100" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9faeA4">I like building small, sharp tools that solve annoyances I</text>
-  <text x="26" y="121" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9faeA4">actually hit — from offloading 50p AVCHD clips off an old</text>
-  <text x="26" y="142" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9faeA4">Sony Cyber-shot on Apple Silicon to taming noisy college</text>
-  <text x="26" y="163" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#9faeA4">WhatsApp groups with on-device Apple Intelligence.</text>
+  <text x="26" y="75" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="400" fill="#e3eae5">1st-year B.Tech CSE undergrad at Graphic Era, Dehradun.</text>
+  <text x="26" y="100" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9aa89f">I build small, sharp tools that solve annoyances I actually</text>
+  <text x="26" y="121" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9aa89f">hit — from offloading 50p AVCHD clips off an old Sony</text>
+  <text x="26" y="142" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9aa89f">Cyber-shot on Apple Silicon to taming noisy college WhatsApp</text>
+  <text x="26" y="163" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9aa89f">groups with on-device Apple Intelligence.</text>
 
-  <line x1="26" y1="186" x2="506" y2="186" stroke="#252e29" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="26" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6c7b72">core stack:</text>
-  <text x="110" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#a9b8ad">C  ·  Python  ·  SwiftUI  ·  FFmpeg  ·  ExifTool</text>
-  <text x="506" y="211" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#5ec492">night-owl: 41%</text>
+  <line x1="26" y1="186" x2="506" y2="186" stroke="#222b26" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="26" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#67766d">core:</text>
+  <text x="72" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#a6b5aa">C · Python · SwiftUI · FFmpeg · ExifTool</text>
+  <text x="506" y="211" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#5ec492">night-owl: 41%</text>
 
-  <rect x="546.5" y="0.5" width="333" height="150" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <text x="570" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#5ec492">// RIGHT NOW</text>
-  <circle cx="854" cy="30" r="3" fill="#5ec492"/>
-  <line x1="570" y1="45" x2="856" y2="45" stroke="#252e29" stroke-width="1"/>
+  <rect x="546.5" y="0.5" width="333" height="150" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <text x="570" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" letter-spacing="1.0" fill="#5ec492">now</text>
+  <circle cx="854" cy="30" r="3" fill="#5ec492">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <line x1="570" y1="45" x2="856" y2="45" stroke="#222b26" stroke-width="1"/>
 
-  <g font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">
-    <circle cx="574" cy="68" r="2.6" fill="#5ec492"/>
-    <text x="586" y="72" fill="#e4ebe6" font-weight="600">shipping</text>
-    <text x="662" y="72" fill="#9faeA4">macOS apps &amp; web games</text>
+  <g font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">
+    <circle cx="574" cy="68" r="2.4" fill="#5ec492"/>
+    <text x="586" y="72" fill="#e3eae5" font-weight="500">shipping</text>
+    <text x="662" y="72" fill="#9aa89f">macOS apps &amp; web games</text>
 
-    <circle cx="574" cy="96" r="2.6" fill="#a9b8ad"/>
-    <text x="586" y="100" fill="#e4ebe6" font-weight="600">learning</text>
-    <text x="662" y="100" fill="#9faeA4">C systems, OOP &amp; Python</text>
+    <circle cx="574" cy="96" r="2.4" fill="#a6b5aa"/>
+    <text x="586" y="100" fill="#e3eae5" font-weight="500">learning</text>
+    <text x="662" y="100" fill="#9aa89f">C systems, OOP &amp; Python</text>
 
-    <circle cx="574" cy="124" r="2.6" fill="#cf4444"/>
-    <text x="586" y="128" fill="#e4ebe6" font-weight="600">tinkering</text>
-    <text x="662" y="128" fill="#9faeA4">DIY electronics · CCD</text>
+    <circle cx="574" cy="124" r="2.4" fill="#cc4848"/>
+    <text x="586" y="128" fill="#e3eae5" font-weight="500">tinkering</text>
+    <text x="662" y="128" fill="#9aa89f">DIY electronics · CCD</text>
   </g>
 
-  <rect x="546.5" y="164.5" width="333" height="71" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
-  <text x="570" y="189" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.4" letter-spacing="0.9" fill="#6c7b72">PALETTE · LATVERIAN OBSIDIAN / EMERALD / STEEL</text>
+  <rect x="546.5" y="164.5" width="333" height="71" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
+  <text x="570" y="189" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.6" letter-spacing="0.8" fill="#67766d">palette · obsidian / emerald / titanium</text>
   <g transform="translate(570, 200)">
-    <rect x="0" y="0" width="48" height="20" rx="4" fill="#e4ebe6" stroke="#252e29" stroke-width="0.6"/>
+    <rect x="0" y="0" width="48" height="20" rx="4" fill="#e3eae5" stroke="#222b26" stroke-width="0.6"/>
     <rect x="56" y="0" width="48" height="20" rx="4" fill="#5ec492"/>
-    <rect x="112" y="0" width="48" height="20" rx="4" fill="#2d6a4f"/>
-    <rect x="168" y="0" width="48" height="20" rx="4" fill="#a32e2e"/>
-    <rect x="224" y="0" width="60" height="20" rx="4" fill="#141815" stroke="#394a40" stroke-width="0.8"/>
+    <rect x="112" y="0" width="48" height="20" rx="4" fill="#285e45"/>
+    <rect x="168" y="0" width="48" height="20" rx="4" fill="#9e2e2e"/>
+    <rect x="224" y="0" width="60" height="20" rx="4" fill="#141916" stroke="#35443c" stroke-width="0.8"/>
   </g>
 </svg>
