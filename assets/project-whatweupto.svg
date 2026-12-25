@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="WhatWeUpTo">
+  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
+  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1" fill="#5ec492">DOSSIER 02</text>
+  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="#6c7b72">MACOS · PWA</text>
+  <g transform="translate(16, 34)">
+    <rect x="0" y="0" width="400" height="114" rx="8" fill="#131815" stroke="#252e29" stroke-width="1"/>
+    
+      <circle cx="14" cy="14" r="3" fill="#5ec492"/><circle cx="25" cy="14" r="3" fill="#a9b8ad"/><circle cx="36" cy="14" r="3" fill="#424f47"/>
+      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#6c7b72">WhatWeUpTo! · Official + Unofficial</text>
+      <line x1="0" y1="26" x2="400" y2="26" stroke="#252e29" stroke-width="0.8"/>
+      <rect x="18" y="36" width="364" height="21" rx="4" fill="#1a211d" stroke="#394a40" stroke-width="0.7"/>
+      <rect x="27" y="42" width="9" height="9" rx="2" fill="none" stroke="#5ec492" stroke-width="1.2"/>
+      <text x="44" y="50" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#e4ebe6">PCS154 quiz postponed to Friday 10:00</text>
+      <text x="372" y="50" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#a9b8ad">OFFICIAL</text>
+      <rect x="18" y="61" width="364" height="21" rx="4" fill="#1a211d" stroke="#252e29" stroke-width="0.7"/>
+      <rect x="27" y="67" width="9" height="9" rx="2" fill="none" stroke="#a9b8ad" stroke-width="1.2"/>
+      <text x="44" y="75" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#e4ebe6">Lab 4 notes uploaded — Drive link found</text>
+      <text x="372" y="75" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="7.5" fill="#6c7b72">UNOFF.</text>
+      <rect x="18" y="86" width="364" height="19" rx="4" fill="#0c0f0d" stroke="#252e29" stroke-width="0.6" stroke-dasharray="3 3"/>
+      <text x="27" y="99" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#6c7b72">BS filter dropped 47 noise msgs  ·  on-device AI</text>
+      <text x="372" y="99" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#5ec492">● LOCAL</text>
+    
+  </g>
+  <text x="18" y="176" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebe6">WhatWeUpTo</text>
+  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#a9b8ad">Dec 2026</text>
+  <text x="18" y="198" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Turns noisy WhatsApp class groups into a read-to-clear list.</text>
+  <text x="18" y="214" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">2-stage BS filter with Apple Intelligence &amp; optional Gemini.</text>
+  <line x1="18" y1="226" x2="414" y2="226" stroke="#252e29" stroke-width="0.8"/>
+  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#6c7b72">SwiftUI · FoundationModels · Glass UI</text>
+  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#5ec492">open repo ↗</text>
+</svg>

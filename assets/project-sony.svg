@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="248" viewBox="0 0 432 248" role="img" aria-label="Sony-Memories-Mac">
+  <rect x="0.5" y="0.5" width="431" height="247" rx="10" fill="#0c0f0d" stroke="#252e29" stroke-width="1"/>
+  <text x="18" y="24" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1" fill="#5ec492">DOSSIER 01</text>
+  <text x="414" y="24" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="0.8" fill="#6c7b72">MACOS · SWIFTUI</text>
+  <g transform="translate(16, 34)">
+    <rect x="0" y="0" width="400" height="114" rx="8" fill="#131815" stroke="#252e29" stroke-width="1"/>
+    
+      <circle cx="14" cy="14" r="3" fill="#5ec492"/><circle cx="25" cy="14" r="3" fill="#a9b8ad"/><circle cx="36" cy="14" r="3" fill="#424f47"/>
+      <text x="200" y="17" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#6c7b72">Sony Memories Mac · DSC-WX150</text>
+      <line x1="0" y1="26" x2="400" y2="26" stroke="#252e29" stroke-width="0.8"/>
+      <rect x="20" y="42" width="90" height="54" rx="5" fill="#1a211d" stroke="#a9b8ad" stroke-width="1"/>
+      <path d="M90 42 L110 42 L110 54 Z" fill="#131815"/>
+      <text x="65" y="64" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#e4ebe6">AVCHD</text>
+      <text x="65" y="79" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#6c7b72">.MTS 50p · DCIM</text>
+      <line x1="115" y1="69" x2="146" y2="69" stroke="#a9b8ad" stroke-width="1.2"/>
+      <polygon points="150,69 144,65.5 144,72.5" fill="#a9b8ad"/>
+      <rect x="155" y="42" width="92" height="54" rx="5" fill="#1a211d" stroke="#24543e" stroke-width="1.1"/>
+      <text x="201" y="64" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#e4ebe6">-c:v copy</text>
+      <text x="201" y="79" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#5ec492">zero re-encode</text>
+      <line x1="252" y1="69" x2="283" y2="69" stroke="#a9b8ad" stroke-width="1.2"/>
+      <polygon points="287,69 281,65.5 281,72.5" fill="#a9b8ad"/>
+      <rect x="292" y="42" width="88" height="54" rx="5" fill="#1a211d" stroke="#394a40" stroke-width="1"/>
+      <text x="336" y="62" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#e4ebe6">2026-12-22/</text>
+      <text x="336" y="77" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="8" fill="#5ec492">● .mp4  ready</text>
+    
+  </g>
+  <text x="18" y="176" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebe6">Sony-Memories-Mac</text>
+  <text x="414" y="175" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#a9b8ad">Dec 2026</text>
+  <text x="18" y="198" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Lightweight PlayMemories Home replacement for Apple Silicon.</text>
+  <text x="18" y="214" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9faeA4">Incremental SHA-256 imports, EXIF sorting &amp; lossless 50p MP4.</text>
+  <line x1="18" y1="226" x2="414" y2="226" stroke="#252e29" stroke-width="0.8"/>
+  <text x="18" y="239" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#6c7b72">SwiftUI · FFmpeg · ExifTool</text>
+  <text x="414" y="239" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" fill="#5ec492">open repo ↗</text>
+</svg>

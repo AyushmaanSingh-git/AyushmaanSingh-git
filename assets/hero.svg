@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-label="Ayushmaan Singh — Avengers: Doomsday Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111714"/>
+      <stop offset="50%" stop-color="#0a0d0b"/>
+      <stop offset="100%" stop-color="#141c17"/>
+    </linearGradient>
+    <radialGradient id="greenAura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#5ec492" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#3d9970" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#0a0d0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="incursionRed" cx="92%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#a32e2e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0a0d0b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><rect x="0.5" y="0.5" width="879" height="277" rx="10"/></clipPath>
+    <style>
+      .pulse { animation: p 2.6s ease-in-out infinite; }
+      .slit { animation: s 3.8s ease-in-out infinite; }
+      .tag { opacity: 0; font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; font-size: 12.5px; fill: #5ec492; letter-spacing: 0.6px; }
+      .t1 { opacity: 1; animation: c1 16s ease-in-out infinite; }
+      .t2 { animation: c2 16s ease-in-out infinite; }
+      .t3 { animation: c3 16s ease-in-out infinite; }
+      .t4 { animation: c4 16s ease-in-out infinite; }
+      @keyframes p { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @keyframes s { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      @keyframes c1 { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes c2 { 0%, 24% { opacity: 0; } 28%, 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes c3 { 0%, 49% { opacity: 0; } 53%, 71% { opacity: 1; } 75%, 100% { opacity: 0; } }
+      @keyframes c4 { 0%, 74% { opacity: 0; } 78%, 96% { opacity: 1; } 100% { opacity: 0; } }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="880" height="278" fill="url(#bg)"/>
+    <polygon points="-20.0,-16.0 0.8,-4.0 0.8,20.0 -20.0,32.0 -40.8,20.0 -40.8,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="54.0,-16.0 74.8,-4.0 74.8,20.0 54.0,32.0 33.2,20.0 33.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="128.0,-16.0 148.8,-4.0 148.8,20.0 128.0,32.0 107.2,20.0 107.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="202.0,-16.0 222.8,-4.0 222.8,20.0 202.0,32.0 181.2,20.0 181.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="276.0,-16.0 296.8,-4.0 296.8,20.0 276.0,32.0 255.2,20.0 255.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="350.0,-16.0 370.8,-4.0 370.8,20.0 350.0,32.0 329.2,20.0 329.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="424.0,-16.0 444.8,-4.0 444.8,20.0 424.0,32.0 403.2,20.0 403.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="498.0,-16.0 518.8,-4.0 518.8,20.0 498.0,32.0 477.2,20.0 477.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="572.0,-16.0 592.8,-4.0 592.8,20.0 572.0,32.0 551.2,20.0 551.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="646.0,-16.0 666.8,-4.0 666.8,20.0 646.0,32.0 625.2,20.0 625.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="720.0,-16.0 740.8,-4.0 740.8,20.0 720.0,32.0 699.2,20.0 699.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="794.0,-16.0 814.8,-4.0 814.8,20.0 794.0,32.0 773.2,20.0 773.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="868.0,-16.0 888.8,-4.0 888.8,20.0 868.0,32.0 847.2,20.0 847.2,-4.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="17.0,36.0 37.8,48.0 37.8,72.0 17.0,84.0 -3.8,72.0 -3.8,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="91.0,36.0 111.8,48.0 111.8,72.0 91.0,84.0 70.2,72.0 70.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="165.0,36.0 185.8,48.0 185.8,72.0 165.0,84.0 144.2,72.0 144.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="239.0,36.0 259.8,48.0 259.8,72.0 239.0,84.0 218.2,72.0 218.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="313.0,36.0 333.8,48.0 333.8,72.0 313.0,84.0 292.2,72.0 292.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="387.0,36.0 407.8,48.0 407.8,72.0 387.0,84.0 366.2,72.0 366.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="461.0,36.0 481.8,48.0 481.8,72.0 461.0,84.0 440.2,72.0 440.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="535.0,36.0 555.8,48.0 555.8,72.0 535.0,84.0 514.2,72.0 514.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="609.0,36.0 629.8,48.0 629.8,72.0 609.0,84.0 588.2,72.0 588.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="683.0,36.0 703.8,48.0 703.8,72.0 683.0,84.0 662.2,72.0 662.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="757.0,36.0 777.8,48.0 777.8,72.0 757.0,84.0 736.2,72.0 736.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="831.0,36.0 851.8,48.0 851.8,72.0 831.0,84.0 810.2,72.0 810.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="905.0,36.0 925.8,48.0 925.8,72.0 905.0,84.0 884.2,72.0 884.2,48.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="-20.0,88.0 0.8,100.0 0.8,124.0 -20.0,136.0 -40.8,124.0 -40.8,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="54.0,88.0 74.8,100.0 74.8,124.0 54.0,136.0 33.2,124.0 33.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="128.0,88.0 148.8,100.0 148.8,124.0 128.0,136.0 107.2,124.0 107.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="202.0,88.0 222.8,100.0 222.8,124.0 202.0,136.0 181.2,124.0 181.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="276.0,88.0 296.8,100.0 296.8,124.0 276.0,136.0 255.2,124.0 255.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="350.0,88.0 370.8,100.0 370.8,124.0 350.0,136.0 329.2,124.0 329.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="424.0,88.0 444.8,100.0 444.8,124.0 424.0,136.0 403.2,124.0 403.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="498.0,88.0 518.8,100.0 518.8,124.0 498.0,136.0 477.2,124.0 477.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="572.0,88.0 592.8,100.0 592.8,124.0 572.0,136.0 551.2,124.0 551.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="646.0,88.0 666.8,100.0 666.8,124.0 646.0,136.0 625.2,124.0 625.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="720.0,88.0 740.8,100.0 740.8,124.0 720.0,136.0 699.2,124.0 699.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="794.0,88.0 814.8,100.0 814.8,124.0 794.0,136.0 773.2,124.0 773.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="868.0,88.0 888.8,100.0 888.8,124.0 868.0,136.0 847.2,124.0 847.2,100.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="17.0,140.0 37.8,152.0 37.8,176.0 17.0,188.0 -3.8,176.0 -3.8,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="91.0,140.0 111.8,152.0 111.8,176.0 91.0,188.0 70.2,176.0 70.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="165.0,140.0 185.8,152.0 185.8,176.0 165.0,188.0 144.2,176.0 144.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="239.0,140.0 259.8,152.0 259.8,176.0 239.0,188.0 218.2,176.0 218.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="313.0,140.0 333.8,152.0 333.8,176.0 313.0,188.0 292.2,176.0 292.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="387.0,140.0 407.8,152.0 407.8,176.0 387.0,188.0 366.2,176.0 366.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="461.0,140.0 481.8,152.0 481.8,176.0 461.0,188.0 440.2,176.0 440.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="535.0,140.0 555.8,152.0 555.8,176.0 535.0,188.0 514.2,176.0 514.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="609.0,140.0 629.8,152.0 629.8,176.0 609.0,188.0 588.2,176.0 588.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="683.0,140.0 703.8,152.0 703.8,176.0 683.0,188.0 662.2,176.0 662.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="757.0,140.0 777.8,152.0 777.8,176.0 757.0,188.0 736.2,176.0 736.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="831.0,140.0 851.8,152.0 851.8,176.0 831.0,188.0 810.2,176.0 810.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="905.0,140.0 925.8,152.0 925.8,176.0 905.0,188.0 884.2,176.0 884.2,152.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="-20.0,192.0 0.8,204.0 0.8,228.0 -20.0,240.0 -40.8,228.0 -40.8,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="54.0,192.0 74.8,204.0 74.8,228.0 54.0,240.0 33.2,228.0 33.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="128.0,192.0 148.8,204.0 148.8,228.0 128.0,240.0 107.2,228.0 107.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="202.0,192.0 222.8,204.0 222.8,228.0 202.0,240.0 181.2,228.0 181.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="276.0,192.0 296.8,204.0 296.8,228.0 276.0,240.0 255.2,228.0 255.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="350.0,192.0 370.8,204.0 370.8,228.0 350.0,240.0 329.2,228.0 329.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="424.0,192.0 444.8,204.0 444.8,228.0 424.0,240.0 403.2,228.0 403.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="498.0,192.0 518.8,204.0 518.8,228.0 498.0,240.0 477.2,228.0 477.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="572.0,192.0 592.8,204.0 592.8,228.0 572.0,240.0 551.2,228.0 551.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="646.0,192.0 666.8,204.0 666.8,228.0 646.0,240.0 625.2,228.0 625.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="720.0,192.0 740.8,204.0 740.8,228.0 720.0,240.0 699.2,228.0 699.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="794.0,192.0 814.8,204.0 814.8,228.0 794.0,240.0 773.2,228.0 773.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="868.0,192.0 888.8,204.0 888.8,228.0 868.0,240.0 847.2,228.0 847.2,204.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="17.0,244.0 37.8,256.0 37.8,280.0 17.0,292.0 -3.8,280.0 -3.8,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="91.0,244.0 111.8,256.0 111.8,280.0 91.0,292.0 70.2,280.0 70.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="165.0,244.0 185.8,256.0 185.8,280.0 165.0,292.0 144.2,280.0 144.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="239.0,244.0 259.8,256.0 259.8,280.0 239.0,292.0 218.2,280.0 218.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="313.0,244.0 333.8,256.0 333.8,280.0 313.0,292.0 292.2,280.0 292.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="387.0,244.0 407.8,256.0 407.8,280.0 387.0,292.0 366.2,280.0 366.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="461.0,244.0 481.8,256.0 481.8,280.0 461.0,292.0 440.2,280.0 440.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="535.0,244.0 555.8,256.0 555.8,280.0 535.0,292.0 514.2,280.0 514.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="609.0,244.0 629.8,256.0 629.8,280.0 609.0,292.0 588.2,280.0 588.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="683.0,244.0 703.8,256.0 703.8,280.0 683.0,292.0 662.2,280.0 662.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="757.0,244.0 777.8,256.0 777.8,280.0 757.0,292.0 736.2,280.0 736.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="831.0,244.0 851.8,256.0 851.8,280.0 831.0,292.0 810.2,280.0 810.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <polygon points="905.0,244.0 925.8,256.0 925.8,280.0 905.0,292.0 884.2,280.0 884.2,256.0" fill="none" stroke="#3d9970" stroke-width="0.6" stroke-opacity="0.075"/>
+    <rect width="880" height="278" fill="url(#greenAura)"/>
+    <rect width="880" height="278" fill="url(#incursionRed)"/>
+
+    <!-- Abstract Latverian hood + armored faceplate geometry (centered watermark) -->
+    <g transform="translate(440, 140)" opacity="0.28">
+      <!-- Outer hood silhouette -->
+      <path d="M 0,-118 L 76,-78 L 106,36 L 68,118 L 0,132 L -68,118 L -106,36 L -76,-78 Z" fill="#0d1410" stroke="#3d9970" stroke-width="1.4"/>
+      <path d="M 0,-96 L 56,-62 L 64,28 L 42,92 L 0,104 L -42,92 L -64,28 L -56,-62 Z" fill="none" stroke="#a9b8ad" stroke-width="1.1"/>
+      <!-- Angular brow & center ridge -->
+      <path d="M -52,-18 L -10,-6 L 0,-26 L 10,-6 L 52,-18" fill="none" stroke="#a9b8ad" stroke-width="1.2"/>
+      <line x1="0" y1="-96" x2="0" y2="104" stroke="#3d9970" stroke-width="0.9" stroke-opacity="0.6"/>
+      <!-- Glowing emerald eye slits -->
+      <polygon points="-44,-6 -16,0 -20,8 -42,3" fill="#5ec492" class="slit"/>
+      <polygon points="44,-6 16,0 20,8 42,3" fill="#5ec492" class="slit"/>
+      <!-- Steel jaw vents -->
+      <g stroke="#a9b8ad" stroke-width="1.1" stroke-opacity="0.75">
+        <line x1="-22" y1="42" x2="-22" y2="76"/>
+        <line x1="-11" y1="40" x2="-11" y2="82"/>
+        <line x1="11" y1="40" x2="11" y2="82"/>
+        <line x1="22" y1="42" x2="22" y2="76"/>
+      </g>
+    </g>
+
+    <!-- Corner armored clasp brackets -->
+    <g stroke="#3d9970" stroke-width="1.6" fill="none">
+      <path d="M 18 46 L 18 24 L 30 14 L 54 14"/>
+      <path d="M 826 14 L 850 14 L 862 24 L 862 46"/>
+      <path d="M 18 232 L 18 254 L 30 264 L 54 264"/>
+      <path d="M 826 264 L 850 264 L 862 254 L 862 232"/>
+    </g>
+    <!-- Clasp rivets -->
+    <circle cx="32" cy="24" r="2" fill="#a9b8ad" opacity="0.6"/>
+    <circle cx="848" cy="24" r="2" fill="#a9b8ad" opacity="0.6"/>
+    <circle cx="32" cy="254" r="2" fill="#a9b8ad" opacity="0.6"/>
+    <circle cx="848" cy="254" r="2" fill="#a9b8ad" opacity="0.6"/>
+
+    <!-- Top HUD -->
+    <g font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" letter-spacing="1.2">
+      <circle cx="56" cy="34" r="3.4" fill="#5ec492" class="pulse"/>
+      <text x="66" y="37.5" fill="#e4ebe6" font-weight="600">DOOMSDAY</text>
+      <text x="148" y="37.5" fill="#6c7b72">EARTH-616 · LATVERIA PROTOCOL</text>
+      <text x="824" y="37.5" text-anchor="end" fill="#cf4444">INCURSION · NIGHT SHIFT</text>
+    </g>
+
+    <!-- Primary Title -->
+    <text x="440" y="128" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="2.2" fill="#e4ebe6">AYUSHMAAN SINGH</text>
+
+    <!-- Dark translucent pill behind tagline so it reads with razor clarity over visor -->
+    <rect x="242" y="148" width="396" height="28" rx="4" fill="#0b0f0d" fill-opacity="0.72" stroke="#24543e" stroke-width="0.9"/>
+    <g text-anchor="middle">
+      <text x="440" y="166" class="tag t1">builds native macOS tools in SwiftUI</text>
+      <text x="440" y="166" class="tag t2">shoots vintage CCD compact cameras</text>
+      <text x="440" y="166" class="tag t3">night-owl coding in C, Python &amp; Swift</text>
+      <text x="440" y="166" class="tag t4">wrenches on bikes between commits</text>
+    </g>
+
+    <text x="440" y="205" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" letter-spacing="1.6" fill="#9faeA4">B.TECH CSE · GRAPHIC ERA · DEHRADUN</text>
+
+    <!-- Bottom armored telemetry bar -->
+    <line x1="54" y1="234" x2="826" y2="234" stroke="#394a40" stroke-width="0.9"/>
+    <line x1="54" y1="234" x2="290" y2="234" stroke="#3d9970" stroke-width="2"/>
+    <line x1="720" y1="234" x2="826" y2="234" stroke="#a32e2e" stroke-width="2"/>
+    <text x="56" y="252" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="1.1" fill="#6c7b72">DSC-WX150 · APPLE SILICON · C / PYTHON / SWIFT</text>
+    <text x="824" y="252" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="1.1" fill="#5ec492">FILE 026 · ACTIVE</text>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="277" rx="10" fill="none" stroke="#394a40" stroke-width="1"/>
+</svg>
