@@ -3,23 +3,23 @@
   "name": "Ayushmaan Singh",
   "location": "Dehradun | Varanasi",
   "email": "singh.ayushmaan.2008@gmail.com",
-  "updated_at": "2026-12-27",
-  "total_contributions": 122,
-  "active_days": 36,
-  "total_commits": 101,
-  "public_repos": 9,
-  "original_repos": 6,
+  "updated_at": "2026-12-28",
+  "total_contributions": 146,
+  "active_days": 37,
+  "total_commits": 134,
+  "public_repos": 10,
+  "original_repos": 7,
   "total_stars": 1,
-  "lines_added": 17485,
-  "lines_deleted": 1212,
-  "source_bytes": 594503,
-  "total_files": 185,
-  "night_owl_commits": 42,
-  "night_owl_pct": 42,
+  "lines_added": 29293,
+  "lines_deleted": 3405,
+  "source_bytes": 889703,
+  "total_files": 227,
+  "night_owl_commits": 59,
+  "night_owl_pct": 44,
   "hourly_ist": [
     13,
-    1,
-    1,
+    8,
+    4,
     3,
     8,
     0,
@@ -37,10 +37,10 @@
     2,
     2,
     0,
-    3,
+    16,
+    7,
     4,
-    4,
-    12
+    19
   ],
   "monthly": [
     {
@@ -89,39 +89,39 @@
     },
     {
       "label": "Dec",
-      "count": 33
+      "count": 57
     }
   ],
   "languages": [
     {
       "name": "Swift",
-      "pct": 53.7,
+      "pct": 35.9,
       "color": "#c4a482"
     },
     {
+      "name": "TypeScript",
+      "pct": 32.1,
+      "color": "#b58562"
+    },
+    {
       "name": "JavaScript",
-      "pct": 30.0,
+      "pct": 20.1,
       "color": "#9e2a2b"
     },
     {
-      "name": "Python",
-      "pct": 4.9,
-      "color": "#ebe2d3"
-    },
-    {
       "name": "CSS",
-      "pct": 4.6,
+      "pct": 4.0,
       "color": "#8f7a68"
     },
     {
-      "name": "HTML",
-      "pct": 3.9,
-      "color": "#6e5c4e"
+      "name": "Python",
+      "pct": 3.3,
+      "color": "#ebe2d3"
     },
     {
-      "name": "C",
-      "pct": 2.8,
-      "color": "#a89888"
+      "name": "HTML",
+      "pct": 2.7,
+      "color": "#6e5c4e"
     }
   ]
 }
