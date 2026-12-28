@@ -4,18 +4,18 @@
   "location": "Dehradun | Varanasi",
   "email": "singh.ayushmaan.2008@gmail.com",
   "updated_at": "2026-12-28",
-  "total_contributions": 146,
-  "active_days": 37,
-  "total_commits": 134,
+  "total_contributions": 159,
+  "active_days": 38,
+  "total_commits": 137,
   "public_repos": 10,
   "original_repos": 7,
   "total_stars": 1,
-  "lines_added": 29293,
-  "lines_deleted": 3405,
-  "source_bytes": 889703,
-  "total_files": 227,
+  "lines_added": 29939,
+  "lines_deleted": 3500,
+  "source_bytes": 908598,
+  "total_files": 229,
   "night_owl_commits": 59,
-  "night_owl_pct": 44,
+  "night_owl_pct": 43,
   "hourly_ist": [
     13,
     8,
@@ -30,8 +30,8 @@
     0,
     0,
     1,
-    11,
-    18,
+    13,
+    19,
     9,
     9,
     2,
@@ -89,33 +89,33 @@
     },
     {
       "label": "Dec",
-      "count": 57
+      "count": 70
     }
   ],
   "languages": [
     {
       "name": "Swift",
-      "pct": 35.9,
+      "pct": 35.2,
       "color": "#c4a482"
     },
     {
       "name": "TypeScript",
-      "pct": 32.1,
+      "pct": 33.6,
       "color": "#b58562"
     },
     {
       "name": "JavaScript",
-      "pct": 20.1,
+      "pct": 19.7,
       "color": "#9e2a2b"
     },
     {
       "name": "CSS",
-      "pct": 4.0,
+      "pct": 3.9,
       "color": "#8f7a68"
     },
     {
       "name": "Python",
-      "pct": 3.3,
+      "pct": 3.2,
       "color": "#ebe2d3"
     },
     {
