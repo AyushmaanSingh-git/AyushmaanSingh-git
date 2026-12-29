@@ -17,7 +17,7 @@
   <line x1="26" y1="186" x2="506" y2="186" stroke="#222b26" stroke-width="1" stroke-dasharray="3 4"/>
   <text x="26" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#67766d">core:</text>
   <text x="72" y="211" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#a6b5aa">C · Python · SwiftUI · FFmpeg · ExifTool</text>
-  <text x="506" y="211" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#5ec492">night-owl: 43%</text>
+  <text x="506" y="211" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10" fill="#5ec492">night-owl: 44%</text>
 
   <rect x="546.5" y="0.5" width="333" height="150" rx="10" fill="#0b0e0c" stroke="#222b26" stroke-width="1"/>
   <text x="570" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="500" letter-spacing="1.0" fill="#5ec492">now</text>
