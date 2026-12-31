@@ -3,7 +3,7 @@
   "name": "Ayushmaan Singh",
   "location": "Dehradun | Varanasi",
   "email": "singh.ayushmaan.2008@gmail.com",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "total_contributions": 182,
   "active_days": 41,
   "total_commits": 160,
@@ -43,10 +43,6 @@
     22
   ],
   "monthly": [
-    {
-      "label": "Jan",
-      "count": 0
-    },
     {
       "label": "Feb",
       "count": 0
@@ -90,6 +86,10 @@
     {
       "label": "Dec",
       "count": 93
+    },
+    {
+      "label": "Jan",
+      "count": 0
     }
   ],
   "languages": [
